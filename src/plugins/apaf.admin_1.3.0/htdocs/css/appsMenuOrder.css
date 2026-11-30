@@ -1,0 +1,7 @@
+.appsmenu-hint { color: #6c757d; }
+.appsmenu-list { list-style: none; padding: 0; margin: 0 0 15px 0; max-width: 500px; }
+.appsmenu-item { display: flex; align-items: center; padding: 8px 12px; margin-bottom: 4px; border: 1px solid #dee2e6; border-radius: 4px; background: #fff; cursor: move; user-select: none; }
+.appsmenu-item:hover { background: #f1f3f5; }
+.appsmenu-item.appsmenu-dragging { opacity: 0.4; }
+.appsmenu-icon { width: 16px; height: 16px; margin-right: 10px; }
+.appsmenu-empty { color: #6c757d; font-style: italic; }

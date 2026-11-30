@@ -1,0 +1,26 @@
+{
+    "id":"profileMenu",
+    "version": "1.0.0",
+    "type": "VerticalMenu",
+    "configuration": {
+    	"expandsTo": "workArea",
+    	"items": [
+    		{
+    			"id": "userData",
+    			"label": "@apaf.profile.vertical.menu.user"
+    		},
+    		{
+    			"id": "preferences",
+    			"label": "@apaf.profile.vertical.menu.preferences"
+    		},
+    		{
+    			"id": "apps.menu",
+    			"label": "@apaf.profile.vertical.menu.apps.menu"
+    		},
+    		{
+    			"id": "all.preferences",
+    			"label": "@apaf.profile.vertical.menu.all.preferences"
+    		}
+    	]
+    }
+}
