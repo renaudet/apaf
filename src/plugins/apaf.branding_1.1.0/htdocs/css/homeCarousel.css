@@ -1,0 +1,23 @@
+/***
+ * carousel.css - default CSS file for the NPA UI Carousel component
+ * Copyright 2024 Nicolas Renaudet - All rights reserved
+ *
+ ***/
+ 
+.npa-carousel-header {
+	margin-top: 3px;
+}
+
+.npa-carousel-inner {
+	background-color: #f4f7fb;
+	min-height: 500px;
+	padding-top: 15px;
+	padding-bottom: 15px;
+}
+
+/* the light background requires dark navigation arrows */
+.npa-carousel-inner .carousel-control-prev-icon,
+.npa-carousel-inner .carousel-control-next-icon {
+	filter: invert(1) grayscale(1);
+	opacity: 0.6;
+}

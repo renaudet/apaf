@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-hidden="true">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f6fb0"/>
+    </marker>
+  </defs>
+  <!-- canvas grid -->
+  <rect x="8" y="40" width="464" height="240" rx="12" fill="#f7f9fc" stroke="#dde6f1" stroke-width="1.5"/>
+  <g stroke="#e6edf6" stroke-width="1">
+    <path d="M40 40 V280 M80 40 V280 M120 40 V280 M160 40 V280 M200 40 V280 M240 40 V280 M280 40 V280 M320 40 V280 M360 40 V280 M400 40 V280 M440 40 V280"/>
+    <path d="M8 80 H472 M8 120 H472 M8 160 H472 M8 200 H472 M8 240 H472"/>
+  </g>
+  <!-- flow -->
+  <g stroke="#2f6fb0" stroke-width="2.5" fill="none">
+    <line x1="68" y1="160" x2="92" y2="160" marker-end="url(#a)"/>
+    <line x1="172" y1="160" x2="194" y2="160" marker-end="url(#a)"/>
+    <path d="M286 160 H306 V90 H326" marker-end="url(#a)"/>
+    <path d="M286 160 H306 V230 H326" marker-end="url(#a)"/>
+    <path d="M416 90 H452 V142" marker-end="url(#a)"/>
+    <path d="M416 230 H452 V178" marker-end="url(#a)"/>
+  </g>
+  <!-- start -->
+  <circle cx="52" cy="160" r="16" fill="#57b894" stroke="#3c9a79" stroke-width="2"/>
+  <path d="M47 152 L60 160 L47 168 Z" fill="#ffffff"/>
+  <!-- task -->
+  <rect x="96" y="134" width="76" height="52" rx="8" fill="#ffffff" stroke="#4b93db" stroke-width="2"/>
+  <rect x="108" y="150" width="44" height="7" rx="3.5" fill="#c9d6e6"/>
+  <rect x="108" y="164" width="30" height="7" rx="3.5" fill="#dde6f1"/>
+  <!-- decision -->
+  <path d="M240 112 L286 160 L240 208 L194 160 Z" fill="#fff6e0" stroke="#e0a526" stroke-width="2"/>
+  <!-- branch tasks -->
+  <rect x="330" y="66" width="86" height="48" rx="8" fill="#ffffff" stroke="#4b93db" stroke-width="2"/>
+  <rect x="342" y="82" width="52" height="7" rx="3.5" fill="#c9d6e6"/>
+  <rect x="342" y="96" width="34" height="7" rx="3.5" fill="#dde6f1"/>
+  <rect x="330" y="206" width="86" height="48" rx="8" fill="#ffffff" stroke="#4b93db" stroke-width="2"/>
+  <rect x="342" y="222" width="52" height="7" rx="3.5" fill="#c9d6e6"/>
+  <rect x="342" y="236" width="34" height="7" rx="3.5" fill="#dde6f1"/>
+  <!-- end -->
+  <circle cx="452" cy="160" r="16" fill="#ffffff" stroke="#1f2d3d" stroke-width="3"/>
+  <circle cx="452" cy="160" r="8" fill="#1f2d3d"/>
+  <!-- palette -->
+  <g fill="#ffffff" stroke="#9fb9d6" stroke-width="1.5">
+    <rect x="24" y="12" width="22" height="16" rx="4"/>
+    <circle cx="68" cy="20" r="8"/>
+    <path d="M100 20 L110 10 L120 20 L110 30 Z"/>
+  </g>
+</svg>

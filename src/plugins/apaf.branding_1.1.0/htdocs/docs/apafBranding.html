@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="APAF Documentation - apaf.branding plugin">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2025 Nicolas Renaudet - All rights reserved">
+		<meta charset="UTF-8">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+	    <meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link href="/npa-documentation/css/npaDocumentation.css" rel="stylesheet">
+		<title>apaf.branding - Branding Resources</title>
+	</head>
+	<body>
+
+		<h1>apaf.branding &mdash; Branding Resources</h1>
+
+		<h2>Overview</h2>
+
+		<p>The <b>apaf.branding</b> plugin provides the visual identity of the APAF user interface:
+		logos, navigation bar and card stylesheets, and the content of the carousel displayed on the Home page.
+		The Home page (<code>home.html</code>, delivered by <code>apaf.statics</code>) imports the four slides
+		<code>slide1.html</code> to <code>slide4.html</code> from this plugin through <code>HtmlImport</code> components.</p>
+
+		<p><i>(since 1.1.0)</i> The slides are text-and-illustration pages instead of screenshot galleries. Each slide
+		contains an eyebrow label, a title, a short introduction, three key points and an illustration.
+		All the texts are internationalized (<code>en-US</code> and <code>fr-FR</code>) and the illustrations are
+		stand-alone SVG files that can be replaced to customize the Home page.</p>
+
+		<h2>HTTP resources</h2>
+
+		<table>
+			<tr><th>Method</th><th>URI</th><th>Description</th></tr>
+			<tr><td>GET</td><td><code>/apaf-branding/:category/:resourceId</code></td>
+			<td>Download a resource from the <code>htdocs</code> folder (<code>img</code>, <code>css</code>, <code>html</code>).</td></tr>
+			<tr><td>GET</td><td><code>/apaf-branding-doc/apafBranding.html</code></td><td>This page.</td></tr>
+		</table>
+
+		<h2>Home page slides</h2>
+
+		<table>
+			<tr><th>Slide</th><th>Topic</th><th>Illustration</th></tr>
+			<tr><td><code>slide1.html</code></td><td>Application development</td><td><code>img/illustration-application-development.svg</code></td></tr>
+			<tr><td><code>slide2.html</code></td><td>REST services and APIs</td><td><code>img/illustration-rest-services.svg</code></td></tr>
+			<tr><td><code>slide3.html</code></td><td>Security model</td><td><code>img/illustration-security-model.svg</code></td></tr>
+			<tr><td><code>slide4.html</code></td><td>Workflows</td><td><code>img/illustration-workflows.svg</code></td></tr>
+		</table>
+
+		<h2>Customization</h2>
+
+		<ul>
+			<li><b>Texts</b> &mdash; edit the <code>apaf.branding.slide&lt;n&gt;.*</code> keys of the files
+			<code>i18n/apaf_branding_en-US.locale</code> and <code>i18n/apaf_branding_fr-FR.locale</code>.
+			Keys must be kept in sync between languages. Values may contain HTML entities.</li>
+			<li><b>Illustrations</b> &mdash; replace the SVG files of <code>htdocs/img</code> (a 480&times;320 viewBox is recommended)
+			or point the <code>img</code> element of a slide to another file. Photographs, product screenshots or
+			images from a corporate library can be used as long as they are delivered by this plugin.</li>
+			<li><b>Look and feel</b> &mdash; <code>css/homeSlide.css</code> (slides) and <code>css/homeCarousel.css</code> (carousel background and arrows).</li>
+		</ul>
+
+		<h2>Internationalization</h2>
+
+		<p>The slide fragments contain <code>&lt;var&gt;key&lt;/var&gt;</code> elements. After rendering, the NPA UI runtime
+		(<code>npaUi.localizeTags()</code>) replaces each of them by the localized string whose key is the element content.
+		Locale files are contributed to the <code>npa.ui.locale.provider</code> extension point for <code>en-US</code>, <code>en</code>,
+		<code>fr-FR</code> and <code>fr</code>.</p>
+
+		<h2>Extension points used</h2>
+
+		<table>
+			<tr><th>Extension point</th><th>Id</th><th>Purpose</th></tr>
+			<tr><td><code>npa.http.router</code></td><td>apaf.branding.router</td><td>Root path <code>/apaf-branding</code></td></tr>
+			<tr><td><code>npa.http.handler</code></td><td>apaf.branding.resource.handler</td><td>Resource download</td></tr>
+			<tr><td><code>npa.ui.locale.provider</code></td><td>apaf.branding.locale.provider.*</td><td>Localized slide texts</td></tr>
+			<tr><td><code>npa.http.static</code></td><td>apaf.branding.doc.htdocs</td><td>Documentation folder</td></tr>
+			<tr><td><code>npa.documentation.page</code></td><td>apaf.branding.doc</td><td>Documentation entry</td></tr>
+		</table>
+
+		<h2>Version history</h2>
+
+		<ul>
+			<li><b>1.1.0</b> &mdash; Professional Home page: structured slides, SVG illustrations replacing the screenshots,
+			neutral carousel background, internationalized texts, documentation page.</li>
+			<li><b>1.0.0</b> &mdash; Initial version.</li>
+		</ul>
+
+	</body>
+</html>

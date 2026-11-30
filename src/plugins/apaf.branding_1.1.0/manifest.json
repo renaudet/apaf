@@ -1,0 +1,70 @@
+{
+  "id": "apaf.branding",
+  "name": "Branding provider for APAF",
+  "version": "1.1.0",
+  "plugin": "plugin.js",
+  "requires": [
+  	{"type": "plugin","id": "npa.core","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.http","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.ui.locale","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.documentation","version": "1.0.0"}
+  ],
+  "cache_control": "public, max-age=900, s-maxage=900",
+  "extends": [
+  	{
+  		"point": "npa.http.router",
+  		"id": "apaf.branding.router",
+  		"path": "/apaf-branding"
+  	},
+  	{
+  		"point": "npa.http.handler",
+  		"id": "apaf.branding.resource.handler",
+  		"router": "apaf.branding.router",
+  		"method": "GET",
+  		"schema": "/:category/:resourceId",
+  		"handler": "getBrandingResourceHandler",
+		"description": "Load a branded resource by category and resource ID"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.branding.locale.provider.enUS",
+  		"path": "i18n/apaf_branding_en-US.locale",
+  		"locale": "en-US"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.branding.locale.provider.en",
+  		"path": "i18n/apaf_branding_en-US.locale",
+  		"locale": "en"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.branding.locale.provider.frFR",
+  		"path": "i18n/apaf_branding_fr-FR.locale",
+  		"locale": "fr-FR"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.branding.locale.provider.fr",
+  		"path": "i18n/apaf_branding_fr-FR.locale",
+  		"locale": "fr"
+  	},
+  	{
+  		"point": "npa.http.static",
+  		"id": "apaf.branding.doc.htdocs",
+  		"path": "/apaf-branding-doc",
+  		"localDir": "htdocs/docs"
+  	},
+  	{
+  		"point": "npa.documentation.page",
+  		"id": "apaf.branding.doc",
+  		"label": "apaf.branding - Branding Resources",
+  		"category": "APAF Framework",
+  		"subcategory": "User Interface",
+  		"url": "/apaf-branding-doc/apafBranding.html"
+  	}
+  ],
+  "provides": [
+  	{"id": "apaf.branding.provider"}
+  ]
+}
