@@ -1,0 +1,13 @@
+apaf.scheduler.datatype.name=R&egrave;gle
+apaf.scheduler.datatype.type=Type
+apaf.scheduler.datatype.active=Activ&eacute;e
+apaf.scheduler.datatype.description=Description
+apaf.scheduler.datatype.servlet=Servlet
+apaf.scheduler.datatype.workflow=Workflow
+apaf.scheduler.datatype.runAs=Utilisateur
+apaf.scheduler.datatype.delay=D&eacute;lai (mn)
+apaf.scheduler.datatype.time=Horodatage
+apaf.page.scheduler.title=Plannificateur de t&acirc;ches
+apaf.page.scheduler.confirmation=Voulez-vous vraiment supprimer la regle '{0}' ?
+apaf.page.scheduler.error.exclusiv.check=Une Servlet ou un Workflow peuvent &ecirc;tre configur&eacute;s mais pas les deux en m&ecirc;me temps !
+apaf.page.scheduler.low.delay.confirmation=Attention, un d&eacute;lai inf&eacute;rieur &agrave; {0} minutes entre deux ex&eacute;cutions de workflow peut g&eacute;n&eacute;rer beaucoup de traces / logs. &Ecirc;tes-vous certain de cette configuration ?
