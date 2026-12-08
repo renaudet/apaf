@@ -1,0 +1,179 @@
+[
+	{
+		"id": "apafUi.LineChart",
+		"type": "apafUi.LineChart",
+		"category": "chart",
+		"icon": "/uiTools/img/silk/chart_line.png",
+		"extends": ["_axisChart"],
+		"autoId": true,
+		"idBase": "lineChart",
+		"properties": [
+			{"name": "smooth", "type": "boolean"},
+			{"name": "series", "type": "array", "itemType": "object", "items": [
+				{"name": "field", "type": "string", "required": true},
+				{"name": "label", "type": "localized"},
+				{"name": "color", "type": "color"},
+				{"name": "fill", "type": "boolean"}
+			]}
+		]
+	},
+	{
+		"id": "apafUi.BarChart",
+		"type": "apafUi.BarChart",
+		"category": "chart",
+		"icon": "/uiTools/img/silk/chart_bar.png",
+		"extends": ["_axisChart"],
+		"autoId": true,
+		"idBase": "barChart",
+		"properties": [
+			{"name": "horizontal", "type": "boolean"},
+			{"name": "stacked", "type": "boolean"}
+		]
+	},
+	{
+		"id": "apafUi.RadarChart",
+		"type": "apafUi.RadarChart",
+		"category": "chart",
+		"icon": "/uiTools/img/silk/chart_curve.png",
+		"extends": ["_axisChart"],
+		"autoId": true,
+		"idBase": "radarChart",
+		"properties": [
+			{"name": "series", "type": "array", "itemType": "object", "items": [
+				{"name": "field", "type": "string", "required": true},
+				{"name": "label", "type": "localized"},
+				{"name": "color", "type": "color"},
+				{"name": "fill", "type": "boolean"}
+			]}
+		]
+	},
+	{
+		"id": "_pieChart",
+		"abstract": true,
+		"extends": ["_chart"],
+		"properties": [
+			{"name": "valueField", "type": "string", "required": true},
+			{"name": "valueLabel", "type": "localized"},
+			{"name": "colors", "type": "array", "itemType": "string"},
+			{"name": "showPercentage", "type": "boolean"}
+		]
+	},
+	{
+		"id": "apafUi.PieChart",
+		"type": "apafUi.PieChart",
+		"category": "chart",
+		"icon": "/uiTools/img/silk/chart_pie.png",
+		"extends": ["_pieChart"],
+		"autoId": true,
+		"idBase": "pieChart"
+	},
+	{
+		"id": "apafUi.DoughnutChart",
+		"type": "apafUi.DoughnutChart",
+		"category": "chart",
+		"icon": "/uiTools/img/silk/chart_pie_add.png",
+		"extends": ["_pieChart"],
+		"autoId": true,
+		"idBase": "doughnutChart",
+		"properties": [
+			{"name": "cutout", "type": "string", "suggestions": ["50%", "70%"], "help": true}
+		]
+	},
+	{
+		"id": "apafUi.PolarAreaChart",
+		"type": "apafUi.PolarAreaChart",
+		"category": "chart",
+		"icon": "/uiTools/img/silk/chart_organisation.png",
+		"extends": ["_pieChart"],
+		"autoId": true,
+		"idBase": "polarChart"
+	},
+	{
+		"id": "apafUi.ScatterChart",
+		"type": "apafUi.ScatterChart",
+		"category": "chart",
+		"icon": "/uiTools/img/silk/chart_line_edit.png",
+		"extends": ["_chart"],
+		"autoId": true,
+		"idBase": "scatterChart",
+		"properties": [
+			{"name": "xAxisLabel", "type": "localized"},
+			{"name": "yAxisLabel", "type": "localized"},
+			{"name": "series", "type": "array", "itemType": "object", "items": [
+				{"name": "xField", "type": "string", "required": true},
+				{"name": "yField", "type": "string", "required": true},
+				{"name": "label", "type": "localized"},
+				{"name": "color", "type": "color"},
+				{"name": "radius", "type": "integer", "min": 1}
+			]}
+		]
+	},
+	{
+		"id": "apafUi.WorkspaceFolderBrowser",
+		"type": "apafUi.WorkspaceFolderBrowser",
+		"category": "misc",
+		"icon": "/uiTools/img/silk/folder_explore.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"idBase": "folderBrowser",
+		"properties": [
+			{"name": "folderPath", "type": "string"},
+			{"name": "height", "type": "integer", "target": "node", "min": 50},
+			{"name": "allowMultiple", "type": "boolean"}
+		]
+	},
+	{
+		"id": "apaf.UserDatatable",
+		"type": "apaf.UserDatatable",
+		"category": "data",
+		"icon": "/uiTools/img/silk/table_sort.png",
+		"extends": ["_component", "_selection"],
+		"autoId": true,
+		"idBase": "userTable",
+		"defaults": {"configuration": {"datatype": "", "datasource": {"type": "managed"}, "columns": [{"name": "id", "label": "Id", "type": "field"}]}},
+		"events": [{"name": "select"}],
+		"properties": [
+			{"name": "datatype", "type": "string"},
+			{"name": "columns", "type": "array", "itemType": "object", "required": true, "items": [
+				{"name": "name", "type": "string", "required": true},
+				{"name": "label", "type": "localized", "emptyIsValue": true},
+				{"name": "type", "type": "enum", "values": ["field", "action", "calculated"], "default": "field"},
+				{"name": "fieldType", "type": "string"},
+				{"name": "width", "type": "string", "help": true},
+				{"name": "actionId", "type": "string"},
+				{"name": "icon", "type": "string"}
+			]},
+			{"name": "datasource", "type": "object", "required": true, "fromDescriptor": "_datasource"},
+			{"name": "maxHeight", "type": "integer", "min": 50},
+			{"name": "contentAdapter", "type": "expression", "help": true}
+		]
+	},
+	{
+		"id": "apaf.DatatypeForm",
+		"type": "apaf.DatatypeForm",
+		"category": "data",
+		"icon": "/uiTools/img/silk/application_form.png",
+		"extends": ["_component", "_selection"],
+		"autoId": true,
+		"idBase": "datatypeForm",
+		"defaults": {"configuration": {"datatype": ""}},
+		"properties": [
+			{"name": "datatype", "type": "string", "required": true},
+			{"name": "title", "type": "localized", "emptyIsValue": true}
+		]
+	},
+	{
+		"id": "apaf.View",
+		"type": "apaf.View",
+		"category": "misc",
+		"icon": "/uiTools/img/silk/layout.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"idBase": "subView",
+		"defaults": {"configuration": {"view": "", "params": {}}},
+		"properties": [
+			{"name": "view", "type": "string", "required": true, "help": true},
+			{"name": "params", "type": "json", "help": true}
+		]
+	}
+]

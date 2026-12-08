@@ -1,0 +1,364 @@
+[
+	{
+		"id": "apaf.Field.text",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/textfield.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "text", "default": true},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "value", "label": "Text"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "placeholder", "type": "localized"},
+			{"name": "default", "type": "string"}
+		]
+	},
+	{
+		"id": "apaf.Field.textarea",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/text_align_left.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "textarea"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "value", "label": "Text area", "rows": 3}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "placeholder", "type": "localized"},
+			{"name": "default", "type": "string"},
+			{"name": "rows", "type": "integer", "min": 1, "max": 50},
+			{"name": "style", "label": "@apaf.view.prop.fieldStyle", "type": "string"}
+		]
+	},
+	{
+		"id": "apaf.Field.richText",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/text_allcaps.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "richText"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "content", "label": "Rich text"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "default", "type": "text"},
+			{"name": "height", "label": "@apaf.view.prop.contentHeight", "type": "integer", "min": 50}
+		]
+	},
+	{
+		"id": "apaf.Field.json",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/page_white_code.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "json"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "content", "label": "JSON"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "default", "type": "text"},
+			{"name": "height", "label": "@apaf.view.prop.contentHeight", "type": "integer", "min": 50},
+			{"name": "jsonData", "type": "boolean", "help": true}
+		]
+	},
+	{
+		"id": "apaf.Field.javascript",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/script_code.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "javascript"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "source", "label": "Javascript"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "default", "type": "text"},
+			{"name": "height", "label": "@apaf.view.prop.contentHeight", "type": "integer", "min": 50}
+		]
+	},
+	{
+		"id": "apaf.Field.password",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/key.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "password"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "password", "label": "Password"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "placeholder", "type": "localized"},
+			{"name": "minimumLength", "type": "integer", "min": 1}
+		]
+	},
+	{
+		"id": "apaf.Field.passwordCheck",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/textfield_key.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "passwordCheck"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "passwordCheck", "label": "Confirm password", "checkField": "password"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "checkField", "type": "string", "required": true, "help": true}
+		]
+	},
+	{
+		"id": "apaf.Field.url",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/link.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "url"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "url", "label": "Url"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "placeholder", "type": "localized"},
+			{"name": "default", "type": "string"}
+		]
+	},
+	{
+		"id": "apaf.Field.integer",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/text_padding_top.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "integer"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "number", "label": "Number"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "placeholder", "type": "localized"},
+			{"name": "default", "type": "integer"}
+		]
+	},
+	{
+		"id": "apaf.Field.date",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/calendar.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "date"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "date", "label": "Date"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "displayFormat", "type": "string", "suggestions": ["YYYY/MM/DD", "DD/MM/YYYY", "MM/DD/YYYY"], "help": true},
+			{"name": "storageFormat", "type": "string", "suggestions": ["YYYY/MM/DD", "YYYY-MM-DD"]},
+			{"name": "default", "type": "string"}
+		]
+	},
+	{
+		"id": "apaf.Field.timestamp",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/clock.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "timestamp"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "timestamp", "label": "Timestamp"}},
+		"properties": [
+			{"name": "displayFormat", "type": "string", "suggestions": ["YYYY/MM/DD HH:mm:ss"], "help": true},
+			{"name": "storageFormat", "type": "string", "suggestions": ["YYYY/MM/DD HH:mm:ss"]}
+		]
+	},
+	{
+		"id": "apaf.Field.check",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/tick.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "check"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "flag", "label": "Check"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "default", "type": "boolean"}
+		]
+	},
+	{
+		"id": "apaf.Field.switch",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/accept.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "switch"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "flag", "label": "Switch"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "default", "type": "boolean"}
+		]
+	},
+	{
+		"id": "apaf.Field.option",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/bullet_red.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "option"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "flag", "label": "Option"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "default", "type": "boolean"}
+		]
+	},
+	{
+		"id": "apaf.Field.radio",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/text_list_bullets.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "radio"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "choice", "label": "Choice", "choices": [{"label": "Choice 1", "value": "1"}, {"label": "Choice 2", "value": "2"}]}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "choices", "type": "array", "itemType": "object", "required": true, "items": [
+				{"name": "label", "type": "localized", "required": true, "emptyIsValue": true},
+				{"name": "value", "type": "string", "required": true}
+			]}
+		]
+	},
+	{
+		"id": "apaf.Field.select",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/application_view_list.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "select"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "selection", "label": "Selection", "values": ["value1", "value2"]}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "values", "type": "array", "itemType": "string", "help": true},
+			{"name": "datasource", "type": "object", "fromDescriptor": "_datasource"},
+			{"name": "renderer.label", "type": "expression", "help": true},
+			{"name": "renderer.value", "type": "expression"}
+		]
+	},
+	{
+		"id": "apaf.Field.color",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/color_swatch.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "color"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "color", "label": "Color"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "default", "type": "color"}
+		]
+	},
+	{
+		"id": "apaf.Field.range",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/control_equalizer.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "range"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "level", "label": "Level", "min": 0, "max": 100, "step": 1}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "min", "type": "integer"},
+			{"name": "max", "type": "integer"},
+			{"name": "step", "type": "integer", "min": 1},
+			{"name": "default", "type": "integer"},
+			{"name": "renderer", "type": "expression", "help": true}
+		]
+	},
+	{
+		"id": "apaf.Field.button",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/lightning.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "button"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "action", "label": "Button", "buttonType": "primary", "actionId": "action"}},
+		"events": [{"name": "click", "action": "actionId"}],
+		"properties": [
+			{"name": "buttonType", "type": "enum", "values": ["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"]},
+			{"name": "actionId", "type": "action", "required": true}
+		]
+	},
+	{
+		"id": "apaf.Field.array",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/text_list_bullets.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "array"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "items", "label": "List", "rows": 5}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "placeholder", "type": "localized"},
+			{"name": "rows", "type": "integer", "min": 2, "max": 20},
+			{"name": "default", "type": "string"}
+		]
+	},
+	{
+		"id": "apaf.Field.upload",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/attach.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "upload"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "attachment", "label": "Attachment"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "folder", "type": "string"},
+			{"name": "uploadButtonLabel", "type": "localized"},
+			{"name": "allowMultiple", "type": "boolean"},
+			{"name": "dragEnabled", "type": "boolean"}
+		]
+	},
+	{
+		"id": "apaf.Field.reference",
+		"type": "apaf.Field",
+		"category": "input",
+		"icon": "/uiTools/img/silk/link.png",
+		"extends": ["_field"],
+		"variant": {"property": "fieldType", "value": "reference"},
+		"autoId": true,
+		"idBase": "field",
+		"defaults": {"configuration": {"name": "reference", "label": "Reference"}},
+		"events": [{"name": "change"}],
+		"properties": [
+			{"name": "placeholder", "type": "localized"},
+			{"name": "multiple", "type": "boolean"},
+			{"name": "datasource", "type": "object", "fromDescriptor": "_datasource"},
+			{"name": "default", "type": "string"}
+		]
+	}
+]

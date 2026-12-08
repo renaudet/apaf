@@ -1,0 +1,74 @@
+{
+  "id": "apaf.input",
+  "name": "Standalone input fields for APAF",
+  "version": "1.0.0",
+  "plugin": "plugin.js",
+  "requires": [
+  	{"type": "plugin","id": "npa.core","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.logging","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.ui.locale","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.http","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.ui.tools.core","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.documentation","version": "1.0.0"}
+  ],
+  "extends": [
+  	{
+  		"point": "npa.log.provider",
+  		"id": "apaf.input.logger",
+  		"dir": "apaf.input"
+  	},
+  	{
+  		"point": "npa.http.static",
+  		"id": "apaf.input.htdocs",
+  		"path": "/apaf-input-ui",
+  		"localDir": "htdocs"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.input.locale.provider.enUS",
+  		"path": "i18n/apaf_input_en-US.locale",
+  		"locale": "en-US"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.input.locale.provider.en",
+  		"path": "i18n/apaf_input_en-US.locale",
+  		"locale": "en"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.input.locale.provider.frFR",
+  		"path": "i18n/apaf_input_fr-FR.locale",
+  		"locale": "fr-FR"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.input.locale.provider.fr",
+  		"path": "i18n/apaf_input_fr-FR.locale",
+  		"locale": "fr"
+  	},
+  	{
+  		"point": "npa.ui.tools.core.component",
+  		"id": "apaf.input.component.field",
+  		"namespace": "apaf",
+  		"name": "Field",
+  		"version": "1.0.0",
+  		"dependency": "/apaf-input-ui/js/apafField.js"
+  	},
+  	{
+  		"point": "npa.http.static",
+  		"id": "apaf.input.doc.htdocs",
+  		"path": "/apaf-input-doc",
+  		"localDir": "htdocs/docs"
+  	},
+  	{
+  		"point": "npa.documentation.page",
+  		"id": "apaf.input.doc",
+  		"label": "apaf.input - Input Fields",
+  		"category": "APAF Framework",
+  		"subcategory": "Development",
+  		"url": "/apaf-input-doc/apafInput.html"
+  	}
+  ],
+  "provides": []
+}

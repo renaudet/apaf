@@ -1,0 +1,224 @@
+[
+	{
+		"id": "Panel",
+		"type": "Panel",
+		"category": "container",
+		"icon": "/uiTools/img/silk/application.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"container": "slots",
+		"slots": {"mode": "fixed", "keys": [{"key": "content"}]},
+		"allowedChildren": ["*", "!grid.Cell"],
+		"properties": [
+			{"name": "height", "label": "@apaf.view.prop.contentHeight", "type": "integer", "target": "node", "min": 1, "help": true}
+		]
+	},
+	{
+		"id": "Card",
+		"type": "Card",
+		"category": "container",
+		"icon": "/uiTools/img/silk/layout_header.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"container": "slots",
+		"slots": {"mode": "fixed", "keys": [{"key": "content"}]},
+		"allowedChildren": ["*", "!grid.Cell"],
+		"defaults": {"configuration": {"label": "Card", "icon": "/uiTools/img/silk/application.png"}},
+		"properties": [
+			{"name": "label", "type": "localized", "required": true, "emptyIsValue": true},
+			{"name": "icon", "type": "icon", "required": true},
+			{"name": "headerClass", "type": "string"},
+			{"name": "stylesheet", "type": "string"},
+			{"name": "height", "label": "@apaf.view.prop.contentHeight", "type": "integer", "target": "node", "min": 1}
+		]
+	},
+	{
+		"id": "TabPane",
+		"type": "TabPane",
+		"category": "container",
+		"icon": "/uiTools/img/silk/tab.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"container": "slots",
+		"slots": {"mode": "property", "property": "tabs", "keyField": "id", "labelField": "label"},
+		"allowedChildren": ["*", "!grid.Cell"],
+		"defaults": {"configuration": {"tabs": [{"id": "tab1", "label": "Tab 1"}, {"id": "tab2", "label": "Tab 2"}]}},
+		"properties": [
+			{"name": "tabs", "type": "array", "itemType": "object", "required": true, "items": [
+				{"name": "id", "type": "string", "required": true, "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "slotKey": true},
+				{"name": "label", "type": "localized", "required": true, "emptyIsValue": true},
+				{"name": "active", "type": "boolean"}
+			]},
+			{"name": "parentId", "type": "ref", "refTypes": ["*"]}
+		]
+	},
+	{
+		"id": "Accordion",
+		"type": "Accordion",
+		"category": "container",
+		"icon": "/uiTools/img/silk/application_view_list.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"container": "slots",
+		"slots": {"mode": "property", "property": "sections", "keyField": "id", "labelField": "label"},
+		"allowedChildren": ["*", "!grid.Cell"],
+		"defaults": {"configuration": {"sections": [{"id": "section1", "label": "Section 1"}, {"id": "section2", "label": "Section 2"}]}},
+		"properties": [
+			{"name": "sections", "type": "array", "itemType": "object", "required": true, "items": [
+				{"name": "id", "type": "string", "required": true, "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "slotKey": true},
+				{"name": "label", "type": "localized", "required": true, "emptyIsValue": true}
+			]},
+			{"name": "stylesheet", "type": "string"}
+		]
+	},
+	{
+		"id": "Splitter",
+		"type": "Splitter",
+		"category": "container",
+		"icon": "/uiTools/img/silk/application_split.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"container": "slots",
+		"slots": {"mode": "fixed", "keys": [{"key": "first"}, {"key": "second"}]},
+		"allowedChildren": ["*", "!grid.Cell"],
+		"properties": [
+			{"name": "vertical", "type": "boolean", "help": true},
+			{"name": "percentages", "type": "array", "itemType": "number", "length": 2, "min": 5, "max": 95, "help": true}
+		]
+	},
+	{
+		"id": "Datatable",
+		"type": "Datatable",
+		"category": "data",
+		"icon": "/uiTools/img/silk/table.png",
+		"extends": ["_component", "_selection"],
+		"autoId": true,
+		"defaults": {"configuration": {"datasource": {"type": "manual"}, "columns": [{"field": "id", "label": "Id"}]}},
+		"events": [{"name": "select"}],
+		"properties": [
+			{"name": "columns", "type": "array", "itemType": "object", "required": true, "items": [
+				{"name": "field", "type": "string", "required": true},
+				{"name": "label", "type": "localized", "emptyIsValue": true},
+				{"name": "width", "type": "string", "help": true}
+			]},
+			{"name": "datasource", "type": "object", "required": true, "fromDescriptor": "_datasource"},
+			{"name": "maxHeight", "type": "integer", "min": 50},
+			{"name": "contentAdapter", "type": "expression", "help": true}
+		]
+	},
+	{
+		"id": "SelectionList",
+		"type": "SelectionList",
+		"category": "data",
+		"icon": "/uiTools/img/silk/text_list_bullets.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"defaults": {"configuration": {"datasource": {"type": "manual"}}},
+		"events": [{"name": "select"}],
+		"properties": [
+			{"name": "datasource", "type": "object", "required": true, "fromDescriptor": "_datasource"},
+			{"name": "header.title", "type": "localized", "emptyIsValue": true},
+			{"name": "header.showFilter", "type": "boolean"},
+			{"name": "renderer.type", "label": "@apaf.view.prop.rendererType", "type": "enum", "values": ["FieldItemRenderer", "PrimitiveTypeItemRenderer"]},
+			{"name": "renderer.field", "label": "@apaf.view.prop.rendererField", "type": "string", "visibleWhen": {"property": "renderer.type", "in": ["FieldItemRenderer"]}},
+			{"name": "renderer.processor", "label": "@apaf.view.prop.rendererProcessor", "help": "@apaf.view.prop.rendererProcessor.help", "type": "expression", "visibleWhen": {"property": "renderer.type", "in": ["FieldItemRenderer"]}},
+			{"name": "sorter.type", "label": "@apaf.view.prop.sorterType", "type": "enum", "values": ["FieldItemSorter"]},
+			{"name": "sorter.field", "label": "@apaf.view.prop.sorterField", "type": "string", "visibleWhen": {"property": "sorter.type", "in": ["FieldItemSorter"]}},
+			{"name": "sorter.ascending", "label": "@apaf.view.prop.sorterAscending", "type": "boolean", "visibleWhen": {"property": "sorter.type", "in": ["FieldItemSorter"]}},
+			{"name": "constraints.height.processor", "label": "@apaf.view.prop.constraintsHeight", "help": "@apaf.view.prop.constraintsHeight.help", "type": "expression"},
+			{"name": "stylesheet", "type": "string"}
+		]
+	},
+	{
+		"id": "Toolbar",
+		"type": "Toolbar",
+		"category": "navigation",
+		"icon": "/uiTools/img/silk/control_equalizer.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"defaults": {"configuration": {"actions": []}},
+		"actions": {"property": "actions", "idField": "actionId"},
+		"properties": [
+			{"name": "actions", "type": "array", "itemType": "object", "required": true, "items": [
+				{"name": "actionId", "type": "action"},
+				{"name": "type", "type": "enum", "values": ["button", "separator", "conditional", "control"]},
+				{"name": "label", "type": "localized", "emptyIsValue": true},
+				{"name": "icon", "type": "icon"},
+				{"name": "symbol", "type": "string", "emptyIsValue": true},
+				{"name": "enabled", "type": "boolean"}
+			]}
+		]
+	},
+	{
+		"id": "DataManager",
+		"type": "DataManager",
+		"category": "data",
+		"icon": "/uiTools/img/silk/database_gear.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"idBase": "manager",
+		"defaults": {"configuration": {"query": {"type": "local", "method": "GET", "uri": "/"}}},
+		"properties": [
+			{"name": "query", "type": "object", "required": true, "fromDescriptor": "_interaction"},
+			{"name": "findByPrimaryKey", "type": "object", "fromDescriptor": "_interaction"},
+			{"name": "create", "type": "object", "fromDescriptor": "_interaction"},
+			{"name": "update", "type": "object", "fromDescriptor": "_interaction"},
+			{"name": "delete", "type": "object", "fromDescriptor": "_interaction"}
+		]
+	},
+	{
+		"id": "ReactiveDataManager",
+		"type": "ReactiveDataManager",
+		"category": "data",
+		"icon": "/uiTools/img/silk/database_refresh.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"idBase": "manager",
+		"defaults": {"configuration": {"query": {"type": "local", "method": "GET", "uri": "/"}}},
+		"properties": [
+			{"name": "query", "type": "object", "required": true, "fromDescriptor": "_interaction"},
+			{"name": "findByPrimaryKey", "type": "object", "fromDescriptor": "_interaction"},
+			{"name": "create", "type": "object", "fromDescriptor": "_interaction"},
+			{"name": "update", "type": "object", "fromDescriptor": "_interaction"},
+			{"name": "delete", "type": "object", "fromDescriptor": "_interaction"}
+		]
+	},
+	{
+		"id": "Console",
+		"type": "Console",
+		"category": "misc",
+		"icon": "/uiTools/img/silk/application_xp_terminal.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"properties": [
+			{"name": "height", "label": "@apaf.view.prop.contentHeight", "type": "string"},
+			{"name": "style", "type": "string"}
+		]
+	},
+	{
+		"id": "HtmlImport",
+		"type": "HtmlImport",
+		"category": "misc",
+		"icon": "/uiTools/img/silk/html.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"properties": [
+			{"name": "url", "type": "string", "required": true},
+			{"name": "stylesheet", "type": "string"}
+		]
+	},
+	{
+		"id": "Carousel",
+		"type": "Carousel",
+		"category": "misc",
+		"icon": "/uiTools/img/silk/images.png",
+		"extends": ["_component"],
+		"autoId": true,
+		"properties": [
+			{"name": "transitionStyle", "type": "enum", "values": ["slide", "fade"]},
+			{"name": "autoPlay", "type": "boolean"},
+			{"name": "expandsTo", "type": "ref", "refTypes": ["*"]},
+			{"name": "stylesheet", "type": "string"}
+		]
+	}
+]

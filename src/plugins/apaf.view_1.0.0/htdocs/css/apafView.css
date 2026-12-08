@@ -1,0 +1,45 @@
+/*
+ * apafView.css - Styling for APAF View execution engine
+ * Copyright 2026 Nicolas Renaudet - All rights reserved
+ */
+
+.apaf-view-container {
+	width: 100%;
+	position: relative;
+}
+
+.apaf-view-container .panel {
+	border: 1px solid #c8d1dc;
+	background-color: #f8fafc;
+	border-radius: 4px;
+	padding: 8px 12px;
+	box-sizing: border-box;
+}
+
+.apaf-view-row {
+	margin-left: 0;
+	margin-right: 0;
+	margin-bottom: 8px;
+}
+
+.apaf-view-row-fill {
+	flex: 1 1 auto;
+	display: flex;
+	min-height: 0;
+}
+
+.apaf-view-cell {
+	position: relative;
+	padding-left: 6px;
+	padding-right: 6px;
+}
+
+.apaf-view-cell-fill {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.apaf-view-component-host {
+	width: 100%;
+}

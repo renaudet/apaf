@@ -1,0 +1,186 @@
+{
+  "name": "account.user-profile",
+  "version": "1.0.0",
+  "description": "Comprehensive user profile form with credentials confirmation, personal details and preferences",
+  "definition": {
+    "root": {
+      "type": "grid.Row",
+      "children": [
+        {
+          "type": "grid.Cell",
+          "span": 12,
+          "children": [
+            {
+              "id": "profileCard",
+              "type": "Card",
+              "version": "1.0.0",
+              "configuration": {
+                "label": "User Profile",
+                "icon": "/uiTools/img/silk/user_edit.png"
+              },
+              "slots": {
+                "content": [
+                  {
+                    "type": "grid.Form",
+                    "id": "userProfileScope",
+                    "children": [
+                      {
+                        "type": "grid.Row",
+                        "children": [
+                          {
+                            "type": "grid.Cell",
+                            "span": 6,
+                            "children": [
+                              {
+                                "id": "prof_fullname",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "text",
+                                  "name": "fullname",
+                                  "label": "Full Name",
+                                  "required": true,
+                                  "help": "Enter the user's first and last name"
+                                }
+                              },
+                              {
+                                "id": "prof_email",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "text",
+                                  "name": "email",
+                                  "label": "Email Address",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "id": "prof_website",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "url",
+                                  "name": "website",
+                                  "label": "Website"
+                                }
+                              },
+                              {
+                                "id": "prof_birthdate",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "date",
+                                  "name": "birthdate",
+                                  "label": "Birth Date"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "grid.Cell",
+                            "span": 6,
+                            "children": [
+                              {
+                                "id": "prof_password",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "password",
+                                  "name": "password",
+                                  "label": "Password",
+                                  "minimumLength": 8,
+                                  "help": "Minimum 8 characters"
+                                }
+                              },
+                              {
+                                "id": "prof_passwordCheck",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "passwordCheck",
+                                  "name": "passwordCheck",
+                                  "label": "Confirm Password",
+                                  "checkField": "password"
+                                }
+                              },
+                              {
+                                "id": "prof_role",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "select",
+                                  "name": "role",
+                                  "label": "Security Role",
+                                  "values": [
+                                    "operator",
+                                    "developer",
+                                    "administrator"
+                                  ]
+                                }
+                              },
+                              {
+                                "id": "prof_themeColor",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "color",
+                                  "name": "themeColor",
+                                  "label": "Preferred Accent Color",
+                                  "default": "#0969da"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "grid.Cell",
+                            "span": 12,
+                            "children": [
+                              {
+                                "id": "prof_bio",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "textarea",
+                                  "name": "bio",
+                                  "label": "Biography",
+                                  "rows": 3
+                                }
+                              },
+                              {
+                                "id": "prof_notifications",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "switch",
+                                  "name": "notifications",
+                                  "label": "Enable email notifications",
+                                  "default": true
+                                }
+                              },
+                              {
+                                "id": "prof_saveBtn",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "button",
+                                  "name": "saveBtn",
+                                  "label": "Save Profile",
+                                  "buttonType": "success",
+                                  "actionId": "saveProfile"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

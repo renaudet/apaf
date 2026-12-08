@@ -1,0 +1,52 @@
+[
+	{
+		"id": "grid.Row",
+		"type": "grid.Row",
+		"category": "layout",
+		"icon": "/uiTools/img/silk/layout_content.png",
+		"extends": ["_node"],
+		"autoId": true,
+		"idBase": "row",
+		"container": "children",
+		"allowedChildren": ["grid.Cell"],
+		"properties": [
+			{"name": "height", "type": "string", "target": "node", "allowNumber": true, "help": true, "suggestions": ["auto", "fill", "200px", "400px"]},
+			{"name": "className", "type": "string", "target": "node"}
+		]
+	},
+	{
+		"id": "grid.Cell",
+		"type": "grid.Cell",
+		"category": "layout",
+		"icon": "/uiTools/img/silk/layout_sidebar.png",
+		"extends": ["_node"],
+		"autoId": true,
+		"idBase": "cell",
+		"container": "children",
+		"defaults": {"span": 12},
+		"allowedChildren": ["*", "!grid.Cell"],
+		"properties": [
+			{"name": "span", "type": "integer", "target": "node", "min": 1, "max": 12, "required": true},
+			{"name": "offset", "type": "integer", "target": "node", "min": 0, "max": 11},
+			{"name": "className", "type": "string", "target": "node"}
+		]
+	},
+	{
+		"id": "grid.Form",
+		"type": "grid.Form",
+		"category": "layout",
+		"icon": "/uiTools/img/silk/application_form.png",
+		"extends": ["_node"],
+		"container": "children",
+		"autoId": true,
+		"idBase": "scope",
+		"allowedChildren": ["*", "!grid.Cell"],
+		"properties": [
+			{"name": "id", "type": "string", "target": "node", "required": true, "pattern": "^[A-Za-z][A-Za-z0-9_]*$"},
+			{"name": "className", "type": "string", "target": "node"},
+			{"name": "selectionProvider", "type": "ref", "refTypes": ["Datatable", "SelectionList", "apaf.Datatable", "apaf.DatatableV2", "apaf.UserDatatable"]},
+			{"name": "selectionListener", "type": "boolean", "help": true},
+			{"name": "editable", "type": "boolean", "help": true}
+		]
+	}
+]

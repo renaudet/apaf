@@ -1,0 +1,46 @@
+{
+    "id": "editForm",
+    "version": "1.0.0",
+    "type": "Form",
+    "configuration": {
+    	"title": "@apaf.page.views.form.title",
+    	"class": "form-frame-noborder",
+    	"selectionListener": true,
+    	"selectionProvider": "itemSelectionList",
+    	"fields": [
+    		{
+    			"name": "name",
+    			"label": "@apaf.view.name",
+    			"required": true,
+    			"size": 6
+    		},
+    		{
+    			"name": "version",
+    			"label": "@apaf.view.version",
+    			"required": true,
+    			"size": 2
+    		},
+    		{
+    			"name": "description",
+    			"label": "@apaf.view.description",
+    			"required": false,
+    			"size": 10
+    		},
+    		{
+    			"name": "datatype",
+    			"label": "@apaf.view.datatype",
+    			"required": false,
+    			"size": 4,
+    			"help": "@apaf.view.datatype.help"
+    		},
+    		{
+    			"name": "definition",
+    			"label": "@apaf.view.definition",
+    			"required": false,
+    			"type": "json",
+    			"jsonData": true,
+    			"height": 450
+    		}
+    	]
+    }
+}

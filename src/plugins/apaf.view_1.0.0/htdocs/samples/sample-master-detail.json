@@ -1,0 +1,160 @@
+{
+  "name": "customer.master-detail",
+  "version": "1.0.0",
+  "description": "Standard Master-Detail view with DataManager, Datatable and editing Form",
+  "definition": {
+    "root": {
+      "type": "grid.Row",
+      "children": [
+        {
+          "type": "grid.Cell",
+          "span": 12,
+          "children": [
+            {
+              "id": "customerManager",
+              "type": "DataManager",
+              "version": "1.0.0",
+              "configuration": {
+                "query": {
+                  "type": "local",
+                  "uri": "/uiToolsApis/editors",
+                  "adapter": "@.data"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid.Cell",
+          "span": 5,
+          "children": [
+            {
+              "id": "customerTable",
+              "type": "Datatable",
+              "version": "1.0.0",
+              "configuration": {
+                "datasource": {
+                  "type": "managed",
+                  "manager": "customerManager"
+                },
+                "columns": [
+                  {
+                    "field": "id",
+                    "label": "ID",
+                    "width": "40%"
+                  },
+                  {
+                    "field": "datatype",
+                    "label": "Type",
+                    "width": "60%"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid.Cell",
+          "span": 7,
+          "children": [
+            {
+              "id": "customerDetailCard",
+              "type": "Card",
+              "version": "1.0.0",
+              "configuration": {
+                "label": "Customer Details",
+                "icon": "/uiTools/img/silk/user.png"
+              },
+              "slots": {
+                "content": [
+                  {
+                    "type": "grid.Form",
+                    "id": "customerFormScope",
+                    "configuration": {
+                      "selectionProvider": "customerTable"
+                    },
+                    "children": [
+                      {
+                        "type": "grid.Row",
+                        "children": [
+                          {
+                            "type": "grid.Cell",
+                            "span": 6,
+                            "children": [
+                              {
+                                "id": "field_id",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "text",
+                                  "name": "id",
+                                  "label": "Identifier",
+                                  "required": true
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "grid.Cell",
+                            "span": 6,
+                            "children": [
+                              {
+                                "id": "field_datatype",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "text",
+                                  "name": "datatype",
+                                  "label": "Datatype"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "grid.Cell",
+                            "span": 12,
+                            "children": [
+                              {
+                                "id": "field_active",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "switch",
+                                  "name": "active",
+                                  "label": "Active Status",
+                                  "default": true
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "grid.Cell",
+                            "span": 12,
+                            "children": [
+                              {
+                                "id": "btn_save",
+                                "type": "apaf.Field",
+                                "version": "1.0.0",
+                                "configuration": {
+                                  "fieldType": "button",
+                                  "name": "btn_save",
+                                  "label": "Save Customer",
+                                  "buttonType": "primary",
+                                  "actionId": "saveCustomer"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

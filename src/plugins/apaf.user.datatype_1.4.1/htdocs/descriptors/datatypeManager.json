@@ -1,0 +1,20 @@
+[
+	{
+		"id": "DatatypeManager",
+		"type": "DatatypeManager",
+		"category": "data",
+		"icon": "/uiTools/img/silk/database_table.png",
+		"label": "@apaf.user.datatype.view.desc.DatatypeManager",
+		"extends": ["_component"],
+		"autoId": true,
+		"idBase": "datatypeManager",
+		"defaults": {"configuration": {"datatype": ""}},
+		"properties": [
+			{"name": "datatype", "label": "@apaf.user.datatype.view.prop.datatype", "help": "@apaf.user.datatype.view.prop.datatype.help", "type": "string", "required": true},
+			{"name": "queryFilter", "label": "@apaf.user.datatype.view.prop.queryFilter", "help": "@apaf.user.datatype.view.prop.queryFilter.help", "type": "object", "properties": [
+				{"name": "selector", "label": "@apaf.user.datatype.view.prop.selector", "type": "json"},
+				{"name": "fields", "label": "@apaf.user.datatype.view.prop.fields", "type": "array", "itemType": "string"}
+			]}
+		]
+	}
+]

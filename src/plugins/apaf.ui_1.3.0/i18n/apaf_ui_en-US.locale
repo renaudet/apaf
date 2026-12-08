@@ -1,0 +1,5 @@
+apaf.ui.linechart.nodata=No data to display
+apaf.ui.chart.nodata=No data to display
+apaf.ui.wfb.drop.label=Drop files here to upload
+apaf.ui.wfb.upload.btn=Upload
+apaf.ui.wfb.empty=No files in this folder

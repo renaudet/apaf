@@ -1,0 +1,769 @@
+/*
+ * apafViewEditor.css - Stylesheet for the APAF Visual View Editor
+ * Copyright 2025 Nicolas Renaudet - All rights reserved
+ */
+
+.apaf-view-editor {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 180px);
+    min-height: 550px;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.apaf-view-editor-panels {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* --- Panel Common Styles --- */
+.apaf-editor-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+}
+
+.apaf-editor-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+    color: #495057;
+    min-height: 42px;
+}
+
+.apaf-editor-panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+/* --- Left Panel: Palette --- */
+.apaf-palette-panel {
+    width: 25%;
+    min-width: 220px;
+    max-width: 320px;
+    border-right: 1px solid #dee2e6;
+    background: #fafbfc;
+}
+
+.apaf-palette-search {
+    margin-bottom: 10px;
+}
+
+.apaf-palette-category {
+    margin-bottom: 12px;
+}
+
+.apaf-palette-cat-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6c757d;
+    padding: 4px 6px;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.apaf-palette-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.apaf-palette-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.apaf-palette-item:hover {
+    background: #eef2ff;
+    border-color: #0d6efd;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.apaf-palette-item.active {
+    background: #e7f1ff;
+    border-color: #0d6efd;
+}
+
+.apaf-palette-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.apaf-palette-item-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.apaf-palette-item-label {
+    font-weight: 500;
+    color: #212529;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.apaf-palette-item-type {
+    font-size: 10px;
+    color: #8898aa;
+    white-space: nowrap;
+}
+
+.apaf-palette-add-btn {
+    opacity: 0.6;
+    padding: 2px 6px;
+    font-size: 11px;
+}
+
+.apaf-palette-item:hover .apaf-palette-add-btn {
+    opacity: 1;
+}
+
+/* --- Center Panel: Structure / Tree --- */
+.apaf-tree-panel {
+    flex: 1;
+    min-width: 320px;
+    border-right: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+}
+
+.apaf-tree-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.apaf-tree-toolbar .btn {
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+.apaf-tree-toolbar-separator {
+    width: 1px;
+    height: 20px;
+    background: #dee2e6;
+    margin: 0 4px;
+}
+
+.apaf-tree-view {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    background: #fff;
+}
+
+.apaf-tree-node {
+    display: flex;
+    align-items: center;
+    padding: 4px 6px;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid transparent;
+    transition: background 0.1s ease;
+}
+
+.apaf-tree-node:hover {
+    background: #f1f3f5;
+}
+
+.apaf-tree-node.selected {
+    background: #e7f1ff;
+    border-color: #86b7fe;
+    font-weight: 600;
+}
+
+.apaf-tree-node-toggle {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6c757d;
+    font-size: 10px;
+}
+
+.apaf-tree-node-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.apaf-tree-node-title {
+    color: #212529;
+    margin-right: 6px;
+}
+
+.apaf-tree-node-id {
+    font-size: 11px;
+    color: #6c757d;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    margin-right: 6px;
+}
+
+.apaf-tree-node-slot-badge {
+    font-size: 10px;
+    background: #e9ecef;
+    color: #495057;
+    border-radius: 3px;
+    padding: 1px 4px;
+    margin-right: 6px;
+}
+
+.apaf-tree-node-issue {
+    margin-left: auto;
+    color: #dc3545;
+    font-size: 12px;
+}
+
+.apaf-tree-slot-placeholder {
+    padding: 3px 8px 3px 26px;
+    font-size: 11px;
+    color: #adb5bd;
+    font-style: italic;
+    cursor: pointer;
+}
+
+.apaf-tree-slot-placeholder:hover {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+/* --- Drag and drop (palette -> tree, tree -> tree) --- */
+.apaf-palette-item[draggable="true"],
+.apaf-tree-node[draggable="true"] {
+    cursor: grab;
+}
+
+.apaf-dragging .apaf-tree-node,
+.apaf-dragging .apaf-tree-slot-placeholder,
+.apaf-dragging .apaf-tree-slot-label {
+    cursor: copy;
+}
+
+.apaf-tree-node.apaf-drop-before {
+    box-shadow: 0 -2px 0 0 #0d6efd;
+}
+
+.apaf-tree-node.apaf-drop-after {
+    box-shadow: 0 2px 0 0 #0d6efd;
+}
+
+.apaf-tree-node.apaf-drop-inside,
+.apaf-tree-slot-placeholder.apaf-drop-inside,
+.apaf-tree-slot-label.apaf-drop-inside {
+    background: #dbeafe;
+    outline: 1px dashed #0d6efd;
+    outline-offset: -1px;
+}
+
+/* --- Design canvas (centre panel, alternative to the tree) --- */
+.apaf-center-mode-toggle {
+    margin-right: 6px;
+}
+
+.apaf-canvas-view {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 10px 18px 10px 10px;
+    background: #f5f6f8;
+}
+
+.apaf-canvas-node {
+    position: relative;
+    margin-bottom: 4px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background: #fff;
+    padding: 2px 4px 4px;
+    cursor: pointer;
+}
+
+.apaf-canvas-node.selected {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 2px #cfe2ff;
+}
+
+.apaf-canvas-row {
+    border-style: dashed;
+    background: #fafbfc;
+}
+
+.apaf-canvas-cell {
+    border-color: #adb5bd;
+    background: #fff;
+}
+
+.apaf-canvas-form {
+    border-style: dotted;
+    border-color: #6c757d;
+}
+
+/* Cells lie side by side in a row: they keep their column width, the border and the padding stay inside it */
+.apaf-canvas-children.row {
+    margin: 0;
+    --bs-gutter-x: 6px;
+    --bs-gutter-y: 0;
+}
+
+.apaf-canvas-children.row > .apaf-canvas-cell {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.apaf-canvas-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 2px 2px;
+    font-size: 12px;
+    border-bottom: 1px solid #f1f3f5;
+    margin-bottom: 3px;
+    user-select: none;
+}
+
+.apaf-canvas-header[draggable="true"] {
+    cursor: grab;
+}
+
+.apaf-canvas-title {
+    margin-right: 6px;
+    font-weight: 600;
+    color: #343a40;
+}
+
+.apaf-canvas-slot {
+    margin: 2px 0;
+    padding: 2px 4px;
+    border: 1px dashed #ced4da;
+    border-radius: 3px;
+    background: #fcfcfd;
+}
+
+.apaf-canvas-slot.selected {
+    border-color: #0d6efd;
+}
+
+.apaf-canvas-slot-label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #6c757d;
+}
+
+.apaf-canvas-empty {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-style: italic;
+    color: #adb5bd;
+}
+
+.apaf-canvas-preview {
+    padding: 2px 4px;
+    pointer-events: none;
+}
+
+.apaf-canvas-field-label {
+    display: block;
+    font-size: 11px;
+    color: #495057;
+    margin-bottom: 1px;
+}
+
+.apaf-canvas-code {
+    font-family: monospace;
+    background-color: #2b2b2b;
+    color: #d4d4d4;
+    resize: none;
+}
+
+.apaf-canvas-richtext-bar {
+    font-size: 11px;
+    padding: 1px 6px;
+    background-color: #eeeeee;
+    border: 1px solid #ced4da;
+    border-bottom: 0;
+    border-radius: 3px 3px 0 0;
+}
+
+/* Right edge of a cell: the handle to drag to change its span */
+.apaf-canvas-resize-handle {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 2;
+}
+
+.apaf-canvas-resize-handle:hover,
+.apaf-canvas-cell.apaf-resizing > .apaf-canvas-resize-handle {
+    background: rgba(13, 110, 253, 0.35);
+}
+
+.apaf-resizing-cols {
+    cursor: col-resize;
+    user-select: none;
+}
+
+.apaf-canvas-cell.apaf-resizing {
+    outline: 2px solid #0d6efd;
+}
+
+.apaf-canvas-node.apaf-drop-before {
+    box-shadow: 0 -3px 0 0 #0d6efd;
+}
+
+.apaf-canvas-node.apaf-drop-after {
+    box-shadow: 0 3px 0 0 #0d6efd;
+}
+
+.apaf-canvas-cell.apaf-drop-before {
+    box-shadow: -3px 0 0 0 #0d6efd;
+}
+
+.apaf-canvas-cell.apaf-drop-after {
+    box-shadow: 3px 0 0 0 #0d6efd;
+}
+
+.apaf-canvas-node.apaf-drop-inside,
+.apaf-canvas-slot.apaf-drop-inside {
+    background: #dbeafe;
+    outline: 1px dashed #0d6efd;
+    outline-offset: -1px;
+}
+
+/* --- Right Panel: Property Inspector --- */
+.apaf-inspector-panel {
+    width: 38%;
+    min-width: 300px;
+    max-width: 480px;
+    background: #fafbfc;
+}
+
+.apaf-inspector-header-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.apaf-inspector-mode-toggle .btn {
+    padding: 2px 8px;
+    font-size: 11px;
+}
+
+.apaf-inspector-section {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.apaf-inspector-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 4px;
+}
+
+.apaf-inspector-prop-row {
+    margin-bottom: 10px;
+}
+
+.apaf-inspector-prop-label {
+    font-weight: 500;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #343a40;
+}
+
+.apaf-inspector-prop-help {
+    font-size: 11px;
+    color: #6c757d;
+    margin-top: 2px;
+}
+
+.apaf-inspector-prop-error {
+    font-size: 11px;
+    color: #dc3545;
+    margin-top: 2px;
+}
+
+/* --- 12-Segment Span Selector (Exigence 1) --- */
+.apaf-span-selector-container {
+    margin-top: 4px;
+}
+
+.apaf-span-selector-bar {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 4px;
+}
+
+.apaf-span-segment {
+    flex: 1;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f3f5;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.apaf-span-segment:hover {
+    background: #dee2e6;
+    border-color: #adb5bd;
+}
+
+.apaf-span-segment.active {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0b5ed7;
+}
+
+.apaf-span-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #6c757d;
+}
+
+/* --- Slot Manager --- */
+.apaf-slot-manager-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.apaf-slot-manager-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+/* --- emptyIsValue Widget --- */
+.apaf-empty-value-widget {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.apaf-empty-value-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.apaf-empty-value-badge.empty-set {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.apaf-empty-value-badge.unset {
+    background: #e2e3e5;
+    color: #41464b;
+}
+
+/* --- JSON Editor in Inspector --- */
+.apaf-raw-json-editor {
+    display: flex;
+    flex-direction: column;
+    height: 380px;
+}
+
+.apaf-raw-json-textarea {
+    flex: 1;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    resize: none;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 8px;
+    background: #212529;
+    color: #f8f9fa;
+}
+
+/* --- Validation Panel --- */
+.apaf-validation-panel {
+    background: #fff;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+}
+
+.apaf-validation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    cursor: pointer;
+    user-select: none;
+    font-size: 12px;
+}
+
+.apaf-validation-header:hover {
+    background: #f1f3f5;
+}
+
+.apaf-validation-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.apaf-validation-issues-list {
+    max-height: 160px;
+    overflow-y: auto;
+    padding: 6px 8px;
+    background: #fff;
+    border-top: 1px solid #edf2f7;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.apaf-validation-issue-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #fdfdfe;
+    border: 1px solid #e9ecef;
+    cursor: pointer;
+    font-size: 11px;
+    transition: background 0.1s ease;
+}
+
+.apaf-validation-issue-item:hover {
+    background: #eef2ff;
+    border-color: #0d6efd;
+}
+
+.apaf-validation-issue-item.severity-error {
+    border-left: 3px solid #dc3545;
+}
+
+.apaf-validation-issue-item.severity-warning {
+    border-left: 3px solid #ffc107;
+}
+
+.apaf-validation-issue-path {
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    color: #495057;
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.apaf-validation-issue-msg {
+    color: #212529;
+}
+
+/* --- Live Preview Workspace --- */
+.apaf-editor-preview-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #f8f9fa;
+    padding: 12px;
+}
+
+.apaf-preview-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    gap: 8px;
+}
+
+.apaf-preview-params-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.apaf-preview-canvas {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 16px;
+    overflow-y: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* --- Metadata Dialog & Parameters Table --- */
+.apaf-params-table {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.apaf-params-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    padding: 6px 8px;
+}
+
+.apaf-params-table td {
+    padding: 4px 6px;
+    vertical-align: middle;
+}

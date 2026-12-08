@@ -1,0 +1,42 @@
+{
+    "id": "viewManager",
+    "version": "1.0.0",
+    "type": "DataManager",
+    "configuration": {
+    	"query": {
+    		"type": "local",
+    		"uri": "/apaf-view/view/query",
+    		"payload": {"selector": {}},
+    		"method": "POST",
+    		"adapter": "@.data"
+    	},
+    	"create": {
+    		"type": "local",
+    		"uri": "/apaf-view/view",
+    		"method": "POST",
+    		"payload": "@",
+    		"adapter": "@.data"
+    	},
+    	"update": {
+    		"type": "local",
+    		"uri": "/apaf-view/view",
+    		"method": "PUT",
+    		"payload": "@",
+    		"adapter": "@.data"
+    	},
+    	"delete": {
+    		"type": "local",
+    		"uri": "/apaf-view/view/@.id",
+    		"method": "DELETE",
+    		"payload": "{}",
+    		"adapter": "@.data"
+    	},
+    	"findByPrimaryKey": {
+    		"type": "local",
+    		"uri": "/apaf-view/view/@.id",
+    		"method": "GET",
+    		"payload": "{}",
+    		"adapter": "@.data"
+    	}
+    }
+}

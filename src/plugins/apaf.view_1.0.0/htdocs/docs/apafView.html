@@ -1,0 +1,440 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="APAF Documentation - apaf.view plugin">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2025-2026 Nicolas Renaudet - All rights reserved">
+		<meta charset="UTF-8">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+		<meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link href="/npa-documentation/css/npaDocumentation.css" rel="stylesheet">
+		<title>apaf.view - Views Plugin</title>
+	</head>
+	<body>
+
+		<h1>apaf.view &mdash; Views Plugin</h1>
+
+		<h2>Overview</h2>
+
+		The <b>apaf.view</b> plugin manages <i>views</i>: persistent definitions describing how UI components are
+		arranged on screen. A view is a tree of nodes (layout elements and npaUi components) stored as a JSON
+		<code>definition</code> in the CouchDB database <code>apaf_views</code>. Views are created and read
+		through the REST API below, and by AI agents through the MCP tools <code>queryViews</code>,
+		<code>findView</code>, <code>createView</code> and <code>updateView</code>.
+
+		<p>The plugin delivers the <b>server-side entity</b>, the <b>management page</b>, and the <b>runtime component <code>apaf.View</code></b>.</p>
+
+		<h2>Runtime Component &mdash; <code>apaf.View</code></h2>
+
+		The <code>apaf.View</code> component executes view definitions from top to bottom. It takes care of:
+		<ul>
+			<li><b>Grid layout</b>: <code>grid.Row</code> and <code>grid.Cell</code> nodes mapped to Bootstrap grid system.</li>
+			<li><b>Slot containers</b>: <code>TabPane</code>, <code>Splitter</code>, <code>Accordion</code>, <code>Card</code> and <code>Panel</code> with children rendered once container slots are mounted in the DOM.</li>
+			<li><b>ID prefixing (M1)</b>: prevents collision between multiple view instances or views sharing component IDs.</li>
+			<li><b>Reference rewriting (M2)</b>: automatically rewrites intra-view references (<code>selectionProvider</code>, <code>manager</code>, <code>parentId</code>, <code>contentDivId</code>, etc.).</li>
+			<li><b>Action scoping (M3)</b>: prefixes local actions and routes events to handlers registered with <code>view.on(actionId, fn)</code>.</li>
+			<li><b>Component API</b>: provides <code>getComponent(localId)</code>, <code>setData(data)</code>, <code>getData()</code>, <code>setEditMode(mode)</code>, <code>isValid()</code>, and <code>destroy()</code>.</li>
+		</ul>
+
+		<h3>Convenience Helper &mdash; <code>apaf.view.render</code></h3>
+
+		<pre>apaf.view.render(targetDivId, 'customer.master-detail', { params: {} }, function(viewInstance){
+    console.log('View rendered:', viewInstance);
+});</pre>
+		<h3>Input Fields and Data Scopes</h3>
+
+		A view may hold input fields (<code>apaf.Field</code> component, delivered by the <b>apaf.input</b> plugin) placed
+		anywhere in the layout. The data of the fields is handled through <i>scopes</i>:
+		<ul>
+			<li>The fields placed outside any <code>grid.Form</code> node share one <b>implicit scope</b> per view instance:
+			    <code>view.setData(data)</code>, <code>view.getData()</code>, <code>view.setEditMode(mode)</code> and
+			    <code>view.isValid()</code> work on a free-form layout without any declaration.</li>
+			<li>A <code>grid.Form</code> node (<code>id</code>, <code>configuration</code>, <code>children</code>) delimits an
+			    explicit scope. With <code>configuration.selectionProvider</code> (local id of a component of the view) it receives
+			    the selected item and stays read-only until the edit mode is switched on, like a <code>Form</code>.</li>
+			<li><code>view.getScope(localId)</code> returns the scope of a <code>grid.Form</code> node, <code>view.getScope()</code>
+			    the implicit one. When a view contains several scopes, <code>setData</code> and <code>getData</code> address all of
+			    them, and when two scopes hold a field of the same name the last one wins in <code>getData()</code>: use <code>view.getScope(localId).getData()</code> to address one scope.</li>
+		</ul>
+		The input support files are loaded only for the views whose definition contains an <code>apaf.Field</code> or a
+		<code>grid.Form</code> node. See the <i>apaf.input</i> documentation page for the field properties and the list of
+		field types.
+
+		<p>References held by a field are rewritten like those of the other components: the <code>actionId</code> of a
+		<code>button</code> field (received with <code>view.on(actionId, callback)</code>) and the
+		<code>datasource.manager</code> of a <code>select</code> field are local to the view.</p>
+
+		<h2>Use in Applications</h2>
+
+		A user application lists the views it uses in its <code>views</code> array (UUIDs, set in the
+		<i>Manage Applications</i> form). The generic application page loads them <b>before</b> the fragments and
+		before calling <code>main()</code>, and makes the view engine available:
+
+		<ul>
+			<li><code>apaf.getView(idOrName)</code> returns the preloaded view record (<code>name</code>, <code>version</code>,
+			    <code>definition</code>, ...) or <code>null</code> when the view is not associated to the application.
+			    When several associated versions share a name, the highest version is returned.</li>
+			<li><code>apaf.view.render(target, viewIdOrName, options, then)</code> and the <code>apaf.View</code> component
+			    (<code>configuration.view</code>) use the preloaded record: no REST call is issued for an associated view.
+			    A view that is not associated to the application is still loaded on demand through the REST API.</li>
+		</ul>
+
+		<pre>function main(){
+    apaf.view.render('myContainer', 'customer.master-detail', {}, function(view){
+        view.on('save', function(){ /* ... */ });
+    });
+}</pre>
+
+		Reading a view at run time uses <code>GET /apaf-view/view/:id</code> (role <code>operator</code>); the query
+		API, reserved to <code>developer</code>, is only reached when a view is requested by name and is not
+		associated to the application.
+
+
+
+		<h2>Management Page</h2>
+
+		The menu entry <i>Development &gt; Manage Views</i> (role <code>developer</code>) opens
+		<code>/apaf-view-ui/html/manageViews.html</code>. It follows the layout of the other management pages: a
+		filterable list of views on the left, and on the right a form tab (name, version, description, datatype and
+		JSON definition) and a raw JSON tab, with the standard edit / save / delete / new toolbar. Versions are
+		entered by the user and are never incremented automatically: the (<code>name</code>, <code>version</code>)
+		pair must be unique.
+
+		<h3>Delete Protection</h3>
+
+		The management page refuses to delete a view that is still referenced by the <code>views</code> array of at
+		least one application (any version): the list of referencing applications is displayed instead. The check is
+		performed by the browser, so direct calls to <code>DELETE /apaf-view/view/:id</code> (REST or MCP) are not protected.
+
+		<h2>View Record</h2>
+
+		<table>
+			<thead><tr><th>Field</th><th>Description</th></tr></thead>
+			<tbody>
+				<tr><td><code>name</code></td><td>Name of the view (required), e.g. <code>customer.master-detail</code></td></tr>
+				<tr><td><code>version</code></td><td>Version formatted as <code>a.b.c</code> (required). The pair (<code>name</code>, <code>version</code>) is unique</td></tr>
+				<tr><td><code>description</code></td><td>Short description</td></tr>
+				<tr><td><code>datatype</code></td><td>Optional name of the associated datatype</td></tr>
+				<tr><td><code>definition</code></td><td>JSON object with an optional <code>params</code> array and a <code>root</code> node. A node is an object with a <code>type</code> property</td></tr>
+			</tbody>
+		</table>
+
+		<h2>REST API</h2>
+
+		<table>
+			<thead><tr><th>Method</th><th>URI</th><th>Role</th><th>Description</th></tr></thead>
+			<tbody>
+				<tr><td>POST</td><td><code>/apaf-view/view/query</code></td><td>developer</td><td>Query views with a CouchDB Mango selector</td></tr>
+				<tr><td>POST</td><td><code>/apaf-view/view</code></td><td>developer</td><td>Create a view</td></tr>
+				<tr><td>PUT</td><td><code>/apaf-view/view</code></td><td>developer</td><td>Update a view (<code>id</code> and <code>_rev</code> required)</td></tr>
+				<tr><td>DELETE</td><td><code>/apaf-view/view/:id</code></td><td>developer</td><td>Delete a view</td></tr>
+				<tr><td>GET</td><td><code>/apaf-view/view/:id</code></td><td>operator</td><td>Read a view (used at runtime)</td></tr>
+				<tr><td>GET</td><td><code>/apaf-view/descriptors</code></td><td>operator</td><td>Component descriptors of the view editor (see <i>Component Descriptors</i>)</td></tr>
+			</tbody>
+		</table>
+
+		<p>Responses follow the APAF convention <code>{ "status", "message", "data" }</code>. Creation and update
+		answer with status <code>400</code> when the record is invalid (missing name, malformed version, malformed
+		definition) and <code>409</code> when the (<code>name</code>, <code>version</code>) pair already exists.</p>
+
+		<h2>MCP Tools</h2>
+
+		<table>
+			<thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+			<tbody>
+				<tr><td><code>queryViews</code></td><td>List views matching a Mango selector</td></tr>
+				<tr><td><code>findView</code></td><td>Get a view by UUID</td></tr>
+				<tr><td><code>createView</code></td><td>Create a view</td></tr>
+				<tr><td><code>updateView</code></td><td>Update a view</td></tr>
+				<tr><td><code>getViewDescriptors</code></td><td>List the component descriptors (type, category, slots, default node, properties, events)</td></tr>
+			</tbody>
+		</table>
+
+		<h2>Component Descriptors</h2>
+
+		A <i>descriptor</i> tells the view editor and the checks everything they need to know about a kind of node:
+		how it is labelled in the palette, whether it contains other nodes, which node a new instance starts from, and
+		which properties the inspector must offer. Descriptors are <b>data</b> (JSON), contributed by plugins through the
+		extension point <code>apaf.view.component.descriptor</code>; the plugin <code>apaf.view</code> contributes those
+		of the layout nodes, of the standard <code>npaUi</code> components, of the <code>apafUi</code> / <code>apaf</code>
+		components and of the 22 types of <code>apaf.Field</code> (one descriptor per <code>fieldType</code>, including the
+		<code>richText</code> rich text editor, the <code>json</code> and <code>javascript</code> source editors, and the Wave 2 types
+		<code>array</code>, <code>upload</code>, and <code>reference</code>).
+		<code>apafUi.SourceCodeEditor</code> (a button opening a dialog) and the <code>Editor</code> component (a CodeMirror
+		editor bound to a selection) are not offered in the view editor: use the <code>richText</code>, <code>json</code> or
+		<code>javascript</code> field types.
+
+		<h3>Contributing Descriptors</h3>
+
+<pre>{
+  "point": "apaf.view.component.descriptor",
+  "id": "my.plugin.descriptors",
+  "path": "descriptors/my-components.json"
+}</pre>
+
+		<code>path</code> is relative to the directory of the contributing plugin and designates a JSON file holding a
+		<b>list</b> of descriptors. A file or a descriptor that is invalid is reported in the log and in the
+		<code>errors</code> of <code>GET /apaf-view/descriptors</code>, and ignored: it never prevents the others from loading.
+
+		<h3>Descriptor Keys</h3>
+
+		<table>
+			<thead><tr><th>Key</th><th>Description</th></tr></thead>
+			<tbody>
+				<tr><td><code>id</code></td><td>Unique identifier. For a component with several variants, <code>&lt;type&gt;.&lt;variant&gt;</code> (<code>apaf.Field.select</code>)</td></tr>
+				<tr><td><code>type</code>, <code>version</code></td><td>Type of the node created and version of the component (default <code>1.0.0</code>; no version for layout nodes)</td></tr>
+				<tr><td><code>category</code></td><td><code>layout</code>, <code>container</code>, <code>data</code>, <code>input</code>, <code>chart</code>, <code>navigation</code> or <code>misc</code> (palette group)</td></tr>
+				<tr><td><code>label</code>, <code>icon</code></td><td>Palette label (default <code>@apaf.view.desc.&lt;id&gt;</code>) and icon</td></tr>
+				<tr><td><code>abstract</code>, <code>extends</code></td><td>An abstract descriptor is a reusable block of properties and defaults, never shown in the palette. <code>extends</code> lists the descriptors inherited (a property of the same name and target is overridden)</td></tr>
+				<tr><td><code>container</code></td><td><code>children</code> (layout nodes), <code>slots</code> (components that host nodes) or absent for a leaf</td></tr>
+				<tr><td><code>slots</code></td><td><code>{"mode":"fixed","keys":[{"key":"first"},...]}</code> or <code>{"mode":"property","property":"tabs","keyField":"id","labelField":"label"}</code> when the slots are the items of an array of the configuration (tabs, accordion sections)</td></tr>
+				<tr><td><code>allowedChildren</code></td><td>Nesting constraint: <code>"*"</code> (all), a type or descriptor id, <code>"category:x"</code>; a token prefixed by <code>!</code> excludes. A <code>grid.Row</code> only holds <code>grid.Cell</code>, a <code>grid.Cell</code> anything but a <code>grid.Cell</code></td></tr>
+				<tr><td><code>defaults</code></td><td>Properties of a newly created node. Every descriptor must yield a valid node from its defaults (checked by <code>descriptorTest.js</code>)</td></tr>
+				<tr><td><code>autoId</code>, <code>idBase</code></td><td>A unique <code>id</code> is generated on creation (<code>field1</code>, <code>field2</code>...)</td></tr>
+				<tr><td><code>variant</code></td><td><code>{"property":"fieldType","value":"select","default":true}</code>: the configuration property that selects this descriptor among those of the same <code>type</code></td></tr>
+				<tr><td><code>events</code></td><td>Events the node fires, for the editor (<code>select</code>, <code>change</code>, <code>click</code>)</td></tr>
+				<tr><td><code>properties</code></td><td>Schema of the properties, see below</td></tr>
+			</tbody>
+		</table>
+
+		<h3>Properties</h3>
+
+		<table>
+			<thead><tr><th>Key</th><th>Description</th></tr></thead>
+			<tbody>
+				<tr><td><code>name</code></td><td>Name in the configuration; a dotted name (<code>header.title</code>) designates a nested value</td></tr>
+				<tr><td><code>target</code></td><td><code>configuration</code> (default) or <code>node</code>: where the value lives. <code>span</code>, <code>offset</code>, <code>height</code>, <code>id</code>, <code>class</code> and <code>style</code> are on the node itself</td></tr>
+				<tr><td><code>type</code></td><td><code>string</code>, <code>text</code>, <code>localized</code>, <code>number</code>, <code>integer</code>, <code>boolean</code>, <code>enum</code> (with <code>values</code>), <code>color</code>, <code>icon</code>, <code>ref</code> (another component, <code>refTypes</code>), <code>action</code>, <code>expression</code>, <code>array</code> (<code>itemType</code>, <code>items</code>), <code>object</code> (<code>properties</code>) and <code>json</code></td></tr>
+				<tr><td><code>required</code>, <code>min</code>, <code>max</code>, <code>pattern</code></td><td>Validation constraints</td></tr>
+				<tr><td><code>visibleWhen</code></td><td><code>{"property":"type","in":["local"]}</code> or <code>{"property":"labelPosition","equals":"left"}</code>: the property is shown, and checked, only then</td></tr>
+				<tr><td><code>emptyIsValue</code></td><td>Text properties only. <code>true</code> when the component renders an empty string differently from a missing value (a <code>Card</code> with <code>label: ""</code> shows an empty title, one without <code>label</code> shows <code>!</code>, the rendering of an undefined text): the editor then keeps the empty string as a value. Without it, an empty string removes the property</td></tr>
+				<tr><td><code>fromDescriptor</code></td><td>Reuses the properties of an abstract descriptor for an <code>object</code> or an array of objects (a datasource, a <code>DataManager</code> interaction)</td></tr>
+				<tr><td><code>label</code>, <code>help</code></td><td>Localization keys; by default <code>@apaf.view.prop.&lt;name&gt;</code>, and <code>@apaf.view.prop.&lt;name&gt;.help</code> when <code>help</code> is <code>true</code></td></tr>
+			</tbody>
+		</table>
+
+		<h3>Library</h3>
+
+		<code>apafViewDescriptors.js</code> has no dependency and runs in the browser (<code>apaf.view.descriptors</code>) as well as
+		in Node.js (<code>require</code>), so that the server, the editor and the tests share the same code. A registry
+		offers <code>get</code>, <code>list</code>, <code>findForNode(node)</code>, <code>createNode(id)</code>,
+		<code>getChildLists(node)</code>, <code>canContain(parent, child)</code>, <code>getValue</code> / <code>setValue</code>,
+		<code>validateNode(node)</code> and <code>validateTree(root)</code>. Run <code>node descriptorTest.js</code> from
+		<code>htdocs/js</code> to check every descriptor (valid, instantiable from its defaults, localized in both languages,
+		with an existing icon).
+
+		<h3>Notes on the Model</h3>
+
+		<ul>
+			<li><code>span</code> of a <code>grid.Cell</code> is read on the node (<code>{"type":"grid.Cell","span":6}</code>), not in its <code>configuration</code>.</li>
+			<li>The content of a container component goes in <code>slots</code> (<code>"slots":{"content":[...]}</code> for a <code>Card</code> or a <code>Panel</code>, one key per tab or section for a <code>TabPane</code> or an <code>Accordion</code>), not in <code>children</code>, which only layout nodes use.</li>
+			<li>A <code>Panel</code> has no text property: it is an empty area of a given <code>height</code> (pixels). Use a <code>Card</code> to display a titled block.</li>
+			<li>The <code>actionId</code> of the entries of a <code>Toolbar</code> are local to the view, like those of a <code>button</code> field.</li>
+		</ul>
+		<h2>Editing Model</h2>
+
+		<code>apafViewEditModel.js</code> (<code>apaf.view.editModel</code> in the browser, <code>require</code> in Node.js) is the model
+		used by the view editor. It keeps a copy of the definition of a view (<code>{params, root}</code>) and is the only place where the
+		editor changes it. The rules come from the component descriptors: what a container accepts, which properties a node has, which
+		properties are references to other nodes.
+
+<pre>const model = apaf.view.editModel.create(registry, definition);   // registry: a resolved descriptor registry
+const cell = model.addNode(model.root, null, 'grid.Cell');         // parent, slot key (null for children), descriptor id
+const card = model.addNode(cell, null, 'Card');
+model.addNode(card, 'content', 'Toolbar');                          // into the "content" slot of the card
+model.setProperty(cell, 'span', 6);
+model.undo();  model.redo();
+model.validate();                                                   // [{path, code, property, value}]</pre>
+
+		<table class="table table-sm table-bordered">
+			<thead><tr><th>Function</th><th>Role</th></tr></thead>
+			<tbody>
+				<tr><td><code>addNode(parent, key, what, index)</code></td><td>Adds a node built from a descriptor (unique id generated) or a copy of a node (its ids must be free)</td></tr>
+				<tr><td><code>removeNode(node, {cleanReferences})</code></td><td>Removes a node and its subtree; the root cannot be removed. With <code>cleanReferences</code>, the references to the removed subtree are cleared in the same history entry</td></tr>
+				<tr><td><code>moveNode(node, parent, key, index)</code>, <code>moveUp</code>, <code>moveDown</code></td><td>Moves a node; moving a node into its own subtree is refused</td></tr>
+				<tr><td><code>setProperty(node, name, value, {coalesce})</code></td><td>Sets a property; <code>undefined</code> removes it, and so does an empty string unless the property says <code>emptyIsValue</code>. <code>coalesce</code> merges the successive changes of one property (typing in a field) into one history entry</td></tr>
+				<tr><td><code>renameNode(node, id)</code></td><td>Changes an id; the references to it follow. An id used by another node is refused. <code>setProperty(node, 'id', ...)</code> does the same</td></tr>
+				<tr><td><code>replaceNode(node, node2)</code></td><td>Replaces a node and its subtree by a copy of another node at the same place (edition of the raw JSON of a node, also for a type that no descriptor describes)</td></tr>
+				<tr><td><code>getSlotContent(parent, key)</code></td><td>The nodes of one slot, to ask the user what to do with them before a tab is removed</td></tr>
+				<tr><td><code>setParams(params)</code></td><td>Sets the parameters of the view</td></tr>
+				<tr><td><code>transaction(fn)</code></td><td>Several changes as one history entry; none is kept if one fails</td></tr>
+				<tr><td><code>undo()</code>, <code>redo()</code>, <code>isDirty()</code>, <code>markSaved()</code></td><td>History (200 entries) and saved state</td></tr>
+				<tr><td><code>checkAdd</code>, <code>checkMove</code>, <code>getAddable</code></td><td>Questions that never change the model: they return an error code (or <code>null</code>) and the descriptors a palette can add to a given child list</td></tr>
+				<tr><td><code>getExternalReferences(node)</code></td><td>References from outside a subtree to a node of this subtree: what a removal would break</td></tr>
+				<tr><td><code>validate()</code>, <code>issuesFor(node)</code></td><td>The checks of the descriptors plus <code>unknownRef</code>, <code>badRefType</code> and <code>orphanSlot</code>; <code>path</code> is the list of indexes from the root (<code>"slotKey/index"</code> inside a slot)</td></tr>
+				<tr><td><code>on(listener)</code></td><td>Notifies each change (<code>{type, action, node}</code>, action <code>do</code>, <code>undo</code> or <code>redo</code>) and returns a function that unregisters the listener</td></tr>
+			</tbody>
+		</table>
+
+		<p>A function that fails throws an <code>Error</code> with a <code>code</code> (<code>notAllowed</code>, <code>noSuchSlot</code>, <code>cyclic</code>,
+		<code>duplicateId</code>, <code>rootRemoval</code>, <code>slotNotEmpty</code>, ...) and leaves the model unchanged. Changing the tabs (or sections) of a
+		<code>TabPane</code> (or an <code>Accordion</code>) keeps the nodes of the slots: a renamed key takes its nodes with it, a removed key that holds nodes is refused
+		(the editor asks the user to move or delete the content first, in one <code>transaction</code> with the change of the list).
+		Run <code>node editModelTest.js</code> from <code>htdocs/js</code> to check the model.</p>
+
+		<h2>Visual View Editor</h2>
+
+		<p><code>apafViewEditor.js</code> (<code>apaf.view.Editor</code> in the browser) implements the 3-panel Visual View Editor
+		(Palette | Hierarchy Tree | Property Inspector) designed in Phase 2. The editor is completely driven by the descriptor registry
+		and command stack <code>EditModel</code>.</p>
+
+		<ul>
+			<li><strong>Component Palette</strong>: Lists available components grouped by category (<code>layout</code>, <code>container</code>, <code>data</code>, <code>input</code>, <code>chart</code>, <code>navigation</code>, <code>misc</code>), with live instant search filtering and compatibility indicators.</li>
+			<li><strong>Hierarchy Tree</strong>: Interactive tree structure showing parent-child hierarchy, slots (<code>[content]</code>, <code>[tab1]</code>, etc.), badges, validation error markers, and actions for adding, moving (up/down), deleting nodes with external reference protection, and undo/redo.</li>
+			<li><strong>Property Inspector</strong>: Dynamically generated property forms tailored to each component descriptor, featuring:
+				<ul>
+					<li><strong>12-Segment Span Selector</strong>: Interactive visual bar for <code>grid.Cell</code> to pick column width from 1 to 12.</li>
+					<li><strong>Slots &amp; Tabs Manager</strong>: Dynamic addition, renaming, and removal of tabs/sections with interactive prompt to move or delete slot content within a single transaction.</li>
+					<li><strong><code>emptyIsValue</code> Support</strong>: Clear toggle distinguishing empty strings from unassigned values.</li>
+					<li><strong>Raw JSON Mode</strong>: Full node subtree JSON editing and live replacement via <code>replaceNode</code>.</li>
+				</ul>
+			</li>
+		</ul>
+
+		<p>The editor is available at <code>/apaf-view-ui/html/viewEditor.html</code> and accessible from the Views Management page (<code>manageViews.html</code>) via the <em>Visual Editor</em> action.</p>
+
+		<h3>Live Preview &amp; Real-time Validation</h3>
+
+		<p>The Visual View Editor includes integrated live preview and real-time validation capabilities:</p>
+		<ul>
+			<li><strong>Live Preview Mode</strong>: Toggle between Design and Live Preview modes directly from the toolbar. The preview runs directly through <code>apaf.view.render</code> in an isolated container. When declared parameters (<code>definition.params</code>) are present, a dedicated parameter controls bar allows adjusting input parameter values with dynamic re-rendering.</li>
+			<li><strong>Real-time Validation Panel</strong>: An expandable drawer docked at the bottom of the tree structure displays the validation state (valid, warnings, or blocking errors). Clicking any validation issue automatically selects and scrolls to the offending node in the hierarchy tree and properties inspector.</li>
+			<li><strong>Metadata &amp; Parameters Manager</strong>: An interactive modal dialog to edit the view name, version, description, associated datatype, and manage the list of declared view parameters (adding, editing, removing parameters with default values).</li>
+			<li><strong>Dirty State &amp; Guard Rails</strong>: Real-time tracking of unsaved changes (<code>model.isDirty()</code>) with toolbar indicator and exit warnings (<code>beforeunload</code> and back action). Saving is guarded against blocking validation errors.</li>
+		</ul>
+
+		<h3>Manage Views 3-Tab Workspace</h3>
+
+		<p>The Views Management page (<code>manageViews.html</code>) provides a 3-tab layout: <strong>Form</strong> (properties &amp; metadata), <strong>Live Preview</strong> (instant rendering of the selected view with parameter controls), and <strong>JSON Editor</strong> (raw JSON definition).</p>
+
+		<h3>Drag and Drop, Copy / Paste</h3>
+
+		<p>The rules live in <code>apafViewDnd.js</code> (<code>apaf.view.dnd</code> in the browser, <code>require</code> in Node.js), a module with no DOM and no
+		dependency; the editor only translates the mouse events into calls of this module. It answers "where would this item land?"
+		(<code>resolveDrop</code>, <code>resolveAt</code>, <code>resolvePaste</code>: a plan <code>{parent, key, index}</code> or a refusal code taken from the
+		editing model) and then applies the plan to the model (<code>applyDrop</code>, <code>paste</code>, <code>duplicate</code>). Every drop is one undo step.</p>
+		<ul>
+			<li><strong>Palette to tree</strong>: drag a palette item onto the tree to add a new component. The pointer position in a tree row picks the zone:
+			top quarter = before the row, bottom quarter = after it, middle of a container = inside it. A component that cannot go inside a container
+			(a Cell over a Cell) falls back to the sibling zone.</li>
+			<li><strong>Tree to tree</strong>: drag a node (the root cannot be dragged) to move it, including into another container or another slot.
+			A drop that would leave the node where it is, put it in its own subtree or break the nesting rules is refused; no indicator is shown.</li>
+			<li><strong>Slots</strong>: the label line of a slot and the placeholder of an empty slot always mean "inside this slot" (tabs, sections, card content).</li>
+			<li><strong>Drop indicators</strong>: a blue line above or below the row for before / after, a dashed blue box for inside
+			(<code>.apaf-drop-before</code>, <code>.apaf-drop-after</code>, <code>.apaf-drop-inside</code>).</li>
+			<li><strong>Copy / paste / duplicate</strong>: toolbar buttons and Ctrl+C, Ctrl+V, Ctrl+D (not while typing in a field). The clipboard holds a copy of the
+			subtree and is shared by all the editors of the page, so a node can be copied from a view to another one. Pasting goes inside the selection when it
+			accepts the node, else after it, else after its ancestors. Every id of the copy is replaced by a free one; references between the copied nodes
+			follow the new ids, references to nodes outside the copy are kept.</li>
+		</ul>
+
+		<p>The browser uses the native HTML5 drag and drop (decision D3). The abstraction of <code>apafViewDnd.js</code> keeps a later switch to a library possible
+		without touching the rules. Touch devices are not supported (decision D8); the tree buttons remain the alternative.</p>
+
+		<h3>Design Canvas and Column Resize</h3>
+
+		<p>The <strong>Tree / Canvas</strong> switch in the header of the centre panel replaces the tree by a <em>design canvas</em>: a light drawing of the same
+		editing model (the tree and the canvas are two projections of it, they share the selection, the inspector, the undo history and the validation).
+		The canvas does not render the real components: a <code>Datatable</code> or a code editor would query the server and capture the mouse. Each node is a framed box with its
+		icon, type, id and validation marker; the cells of a row lie side by side with their Bootstrap column class (<code>col-N</code>, <code>offset-N</code>);
+		the slots of a container (tabs, sections, card content) are dashed boxes; <code>apaf.Field</code> components are drawn as disabled HTML controls. The real rendering is the live preview.</p>
+		<ul>
+			<li><strong>Selection</strong>: a click selects the innermost node under the pointer (a click on a slot selects the container and that slot).</li>
+			<li><strong>Drag and drop</strong>: same rules as in the tree (<code>apafViewDnd.js</code>). Drag the header of a node to move it, or an item of the palette to add it. On a container, the
+			header is "before", the bottom edge "after" and the body "inside"; a leaf component is cut in two halves; a Cell dragged over a Cell uses the horizontal
+			position (left half = before, right half = after) since cells lie side by side.</li>
+			<li><strong>Resize</strong>: drag the right edge of a cell (the blue handle) to change its <code>span</code>. The cell follows the pointer by whole columns while the gesture lasts (live
+			<code>N/12</code> badge); the model changes once, on release, so the whole gesture is <strong>one undo step</strong>. Escape cancels it. A cell with an <code>offset</code> cannot go beyond the row
+			(<code>span + offset &lt;= 12</code>).</li>
+			<li><strong>Row usage</strong>: the header of a row shows the columns used by its cells (<code>12/12</code>); when the cells do not fit in 12 columns the browser wraps the last ones to a new line, which is legitimate: the badge then shows the number of lines instead of an alarm.</li>
+		</ul>
+
+		<p>The resize rules live in <code>apafViewResize.js</code> (<code>apaf.view.resize</code> in the browser, <code>require</code> in Node.js), a module with no DOM and no dependency:
+		<code>spanFromPointer</code> (span for a pointer position, the row width and the offset), <code>spanOf</code> / <code>offsetOf</code> (normalised values, like the rendering),
+		<code>maxSpan</code> and <code>usedColumns</code>. The editor only measures the row width and the pointer.</p>
+
+		<h3>Generation from a Datatype</h3>
+
+		<p>The <strong>Generate from Datatype</strong> action in the editor toolbar (wand icon) allows generating a complete form layout automatically from any APAF User Datatype definition:</p>
+		<ul>
+			<li><strong>Type mapping</strong>: each datatype field type is automatically converted to its corresponding <code>apaf.Field</code> <code>fieldType</code> (<code>text</code>, <code>integer</code>, <code>date</code>, <code>timestamp</code>, <code>check</code>, <code>switch</code>, <code>radio</code>, <code>range</code>, <code>select</code>, <code>textarea</code>, <code>richText</code>, <code>json</code>, <code>javascript</code>, <code>button</code>).</li>
+			<li><strong>Field ordering</strong>: fields are ordered according to their declared <code>displayIndex</code>.</li>
+			<li><strong>Layout choices</strong>: 2 columns (default, fields paired with <code>span: 6</code>; multiline fields like <code>textarea</code>, <code>richText</code>, <code>json</code>, <code>javascript</code> receive <code>span: 12</code>), 1 column (all fields <code>span: 12</code>), or fluid/auto layout.</li>
+			<li><strong>Label position</strong>: top (default), left, or hidden.</li>
+			<li><strong>Generation mode</strong>: replace the entire view structure, or add only missing fields to an existing view.</li>
+			<li><strong>Form scope</strong>: automatically wraps the generated rows into a <code>grid.Form</code> scope (default <code>scope1</code>) for unified data binding and validation.</li>
+		</ul>
+		<p>The generation logic is implemented in <code>apafViewGenerator.js</code> (<code>apaf.view.generator</code> in the browser, <code>require</code> in Node.js) and is fully undoable/redoable.</p>
+
+		<h3>Event Wiring &amp; Connections Assistant</h3>
+
+		<p>The <strong>Wiring Assistant</strong> action in the editor toolbar (connect icon) opens a centralised modal dialog to inspect and manage all event connections, data managers, and actions across the entire view:</p>
+		<ul>
+			<li><strong>Selection Links</strong>: inspects every component and form scope that consumes a selection provider (e.g. <code>grid.Form</code>, <code>Form</code>, <code>Datatable</code>), providing a dropdown of all available selection sources (e.g. <code>Datatable</code>, <code>SelectionList</code>, <code>Tree</code>) to wire or re-wire them in one place.</li>
+			<li><strong>Data Managers</strong>: manages links between data consumers and data manager components (<code>DataManager</code>, <code>DatatypeManager</code>, <code>UserDatatypeManager</code>).</li>
+			<li><strong>Actions &amp; Buttons</strong>: lists all action triggers (buttons, toolbar items, button fields) and allows adjusting their dispatched <code>actionId</code>.</li>
+			<li><strong>Form Scopes Summary</strong>: visual summary of all <code>grid.Form</code> scopes and the <code>apaf.Field</code> inputs attached to each.</li>
+			<li><strong>Validation of References</strong>: detects dangling or missing referenced IDs (<code>selectionProvider</code>, <code>manager</code>, <code>parentId</code>) and warns the user.</li>
+		</ul>
+		<p>The wiring logic is implemented in <code>apafViewWiring.js</code> (<code>apaf.view.wiring</code> in the browser, <code>require</code> in Node.js) with batch transaction support.</p>
+
+		<h3>Nested Views &amp; Dynamic Parameters</h3>
+
+		<p>A view definition can include sub-views by placing a component node of type <code>apaf.View</code>. Parameters declared in <code>definition.params</code> (or passed via <code>apaf.view.render</code> / <code>view.setParams()</code>) are accessible and automatically interpolated:</p>
+		<ul>
+			<li><strong>Parameter Interpolation</strong>: placeholders like <code>${paramName}</code> or <code>${params.paramName}</code> in configuration strings (URI paths, titles, filters) are dynamically resolved at runtime with the current parameter values.</li>
+			<li><strong>Parameter Passing to Sub-views</strong>: the parent view passes and merges its parameters to nested <code>apaf.View</code> sub-components (configured via <code>node.configuration.params</code>).</li>
+			<li><strong>Instance API</strong>: <code>view.getParams()</code>, <code>view.getParam(name, defaultValue)</code>, and <code>view.setParams(newParams)</code> allow manipulating parameters at runtime with cascade notification to sub-components.</li>
+		</ul>
+
+		<h3>Import and Export of View Definitions</h3>
+
+		<p>The editor toolbar provides actions to import and export view definitions:</p>
+		<ul>
+			<li><strong>Export View</strong>: downloads the current view definition as a standalone, formatted <code>.json</code> file (<code>view_&lt;name&gt;_v&lt;version&gt;.json</code>).</li>
+			<li><strong>Import View</strong>: loads a view definition from an uploaded JSON file or direct paste, validates its structure, and updates the editor with full undo/redo support.</li>
+		</ul>
+
+		<h2>Definition Example</h2>
+
+<pre>{
+		"name": "customer.master-detail",
+		"version": "1.0.0",
+		"params": [],
+		"root": {
+		  "type": "grid.Row",
+		  "children": [
+		    {
+		      "type": "grid.Cell",
+		      "span": 6,
+		      "children": [
+		        { "id": "list", "type": "Datatable", "version": "1.0.0", "configuration": { ... } }
+		      ]
+		    },
+		    {
+		      "type": "grid.Cell",
+		      "span": 6,
+		      "children": [
+		        { "id": "detail", "type": "Card", "version": "1.0.0", "configuration": { "label": "Detail", "icon": "..." }, "slots": { "content": [ ... ] } }
+		      ]
+		    }
+		  ]
+		}
+}</pre>
+
+		<h2>Sample Views</h2>
+
+		Ready-to-use sample view definitions are available under <code>/apaf-view-ui/samples/</code>:
+		<ul>
+			<li><b><code>sample-master-detail.json</code></b>: Classic master-detail layout combining a <code>DataManager</code>, a <code>Datatable</code> (5 columns span) and a <code>Card</code> hosting a <code>grid.Form</code> with <code>apaf.Field</code> inputs and a save button (7 columns span) linked via <code>selectionProvider</code>.</li>
+			<li><b><code>sample-dashboard.json</code></b>: KPI Dashboard combining three <code>Card</code> indicators (span 4 each) and a multi-tab <code>TabPane</code> with interactive control settings.</li>
+			<li><b><code>sample-user-profile.json</code></b>: Full business form combining all Wave 1 field types: text, password with <code>passwordCheck</code> confirmation, security role select, color picker, range slider, toggle switch, multiline textarea and action button.</li>
+		</ul>
+
+		<h2>Security Note</h2>
+
+		Writing a view requires the <code>developer</code> role. A view may carry code evaluated in the browser
+		(for example constraints): it follows the same trust model as code fragments.
+
+	</body>
+</html>

@@ -1,0 +1,100 @@
+[
+	{
+		"id": "_node",
+		"abstract": true,
+		"properties": [
+			{"name": "id", "type": "string", "target": "node", "pattern": "^[A-Za-z][A-Za-z0-9_]*$"},
+			{"name": "class", "type": "string", "target": "node"},
+			{"name": "style", "type": "string", "target": "node"}
+		]
+	},
+	{
+		"id": "_component",
+		"abstract": true,
+		"extends": ["_node"],
+		"properties": [
+			{"name": "id", "type": "string", "target": "node", "required": true, "pattern": "^[A-Za-z][A-Za-z0-9_]*$"},
+			{"name": "height", "type": "string", "target": "node", "allowNumber": true, "help": true, "suggestions": ["auto", "fill", "200px", "400px"]}
+		]
+	},
+	{
+		"id": "_datasource",
+		"abstract": true,
+		"properties": [
+			{"name": "type", "type": "enum", "values": ["local", "managed", "manual"]},
+			{"name": "uri", "type": "string", "visibleWhen": {"property": "type", "in": ["local"]}},
+			{"name": "method", "type": "enum", "values": ["GET", "POST", "PUT", "DELETE"], "visibleWhen": {"property": "type", "in": ["local"]}},
+			{"name": "payload", "type": "json", "visibleWhen": {"property": "type", "in": ["local"]}},
+			{"name": "manager", "type": "ref", "refTypes": ["DataManager", "ReactiveDataManager", "DatatypeManager"], "visibleWhen": {"property": "type", "in": ["managed"]}},
+			{"name": "adapter", "type": "expression", "help": true, "visibleWhen": {"property": "type", "in": ["local", "managed"]}}
+		]
+	},
+	{
+		"id": "_interaction",
+		"abstract": true,
+		"properties": [
+			{"name": "type", "type": "enum", "values": ["local"]},
+			{"name": "method", "type": "enum", "values": ["GET", "POST", "PUT", "DELETE"]},
+			{"name": "uri", "type": "string"},
+			{"name": "payload", "type": "json"},
+			{"name": "adapter", "type": "expression", "help": true}
+		]
+	},
+	{
+		"id": "_selection",
+		"abstract": true,
+		"properties": [
+			{"name": "selectionListener", "type": "boolean"},
+			{"name": "selectionProvider", "type": "ref", "refTypes": ["Datatable", "SelectionList", "apaf.Datatable", "apaf.DatatableV2", "apaf.UserDatatable"]}
+		]
+	},
+	{
+		"id": "_field",
+		"abstract": true,
+		"extends": ["_node"],
+		"properties": [
+			{"name": "id", "type": "string", "target": "node", "required": true, "pattern": "^[A-Za-z][A-Za-z0-9_]*$"},
+			{"name": "name", "type": "string", "required": true},
+			{"name": "label", "type": "localized"},
+			{"name": "labelPosition", "type": "enum", "values": ["top", "left", "hidden", "after"]},
+			{"name": "labelWidth", "type": "string", "visibleWhen": {"property": "labelPosition", "equals": "left"}},
+			{"name": "help", "type": "localized"},
+			{"name": "required", "type": "boolean"},
+			{"name": "editable", "type": "boolean"},
+			{"name": "mode", "type": "enum", "values": ["input", "view"]},
+			{"name": "constraint", "type": "expression", "help": true},
+			{"name": "constrainedBy", "type": "string"}
+		]
+	},
+	{
+		"id": "_chart",
+		"abstract": true,
+		"extends": ["_component"],
+		"properties": [
+			{"name": "title", "type": "localized"},
+			{"name": "height", "label": "@apaf.view.prop.contentHeight", "type": "integer", "target": "node", "min": 50},
+			{"name": "legend", "type": "boolean"},
+			{"name": "legendPosition", "type": "enum", "values": ["top", "bottom", "left", "right"]},
+			{"name": "datasource", "type": "object", "fromDescriptor": "_datasource"},
+			{"name": "labelField", "type": "string"},
+			{"name": "selectionListener", "type": "boolean"},
+			{"name": "selectionProvider", "type": "ref", "refTypes": ["Datatable", "SelectionList", "apaf.Datatable", "apaf.DatatableV2", "apaf.UserDatatable"]},
+			{"name": "selectionAdapter", "type": "expression"}
+		]
+	},
+	{
+		"id": "_axisChart",
+		"abstract": true,
+		"extends": ["_chart"],
+		"properties": [
+			{"name": "xAxisLabel", "type": "localized"},
+			{"name": "yAxisLabel", "type": "localized"},
+			{"name": "beginAtZero", "type": "boolean"},
+			{"name": "series", "type": "array", "itemType": "object", "items": [
+				{"name": "field", "type": "string", "required": true},
+				{"name": "label", "type": "localized"},
+				{"name": "color", "type": "color"}
+			]}
+		]
+	}
+]

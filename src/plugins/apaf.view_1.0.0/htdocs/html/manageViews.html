@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="All-Purpose-Application-Framework Manage Views Page">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2025 Nicolas Renaudet - All rights reserved">
+		<meta charset="UTF-8">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+	    <meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link rel="icon" type="image/png" href="/apaf-branding/img/apaf-logo.png?version=1.0"/>
+		<link href="/css/bootstrap.min.css" rel="stylesheet">
+		<link href="/resources/css/apaf.css" rel="stylesheet">
+		<link href="/apaf-view-ui/css/apafView.css" rel="stylesheet">
+		<title>All Purpose Application Framework</title>
+	</head>
+	<body>
+		<div id="dataManagerPlaceholder1" class="npaUi" data-config="/apaf-view-ui/json/viewManagerConfig.json"></div>
+		<div id="navBar" class="npaUi" data-ref="menu"></div>
+		<div id="card" class="npaUi" data-config="/apaf-view-ui/json/viewCardConfig.json">
+			<div class="row">
+				<div class="col-3">
+					<div id="selectionList" class="npaUi" data-config="/apaf-view-ui/json/viewSelectionListConfig.json"></div>
+				</div>
+				<div class="col-9 card-scrollable">
+					<div id="tabPanePlaceholder" class="npaUi" data-config="/apaf-view-ui/json/viewTabPaneConfig.json">
+						<div data-tab-target="form">
+							<div id="toolbar" class="npaUi" data-ref="editingToolbar"></div>
+							<div id="form0" class="npaUi" data-config="/apaf-view-ui/json/viewEditForm.json"></div>
+						</div>
+						<div data-tab-target="preview">
+							<div id="managePreviewToolbar" class="mb-2 d-flex align-items-center justify-content-between p-2 bg-light border rounded" style="display:none !important;">
+								<div id="managePreviewParamsHost" class="d-flex align-items-center flex-wrap gap-2"></div>
+								<button id="btnRefreshManagePreview" class="btn btn-sm btn-outline-primary" type="button">
+									<img src="/uiTools/img/silk/arrow_refresh.png" style="vertical-align:text-top; width:14px; height:14px;"> <span id="lblRefreshManagePreview">Rafraîchir</span>
+								</button>
+							</div>
+							<div id="managePreviewHost" class="p-3 border rounded bg-white shadow-sm" style="min-height: 320px;">
+								<div id="managePreviewEmptyPlaceholder" class="text-muted text-center py-5">
+									<i class="glyphicon glyphicon-eye-open" style="font-size:24px; display:block; margin-bottom:8px;"></i>
+									<span id="lblEmptyManagePreview">Sélectionnez une vue pour afficher son aperçu</span>
+								</div>
+								<div id="managePreviewRenderContainer"></div>
+							</div>
+						</div>
+						<div data-tab-target="json">
+							<div id="jsonEditor0" class="npaUi" data-ref="jsonEditor"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="modalPlaceholder" class="npaUi" data-ref="emptyDialog"></div>
+		<div id="notifier" class="npaUi" data-ref="notifier"></div>
+		<div id="monitor" class="npaUi" data-ref="sessionMonitor"></div>
+		<script src="/js/jquery-3.6.3.min.js"></script>
+		<script src="/js/bootstrap.bundle.min.js"></script>
+		<script src="/uiTools/js/npaUiComponentModel.js"></script>
+		<script src="/uiTools/js/npaUiCore.js"></script>
+		<script src="/resources/js/utils/apafUtils.js"></script>
+		<script src="/apaf-input-ui/js/apafField.js"></script>
+		<script src="/apaf-view-ui/js/apafView.js"></script>
+		<script src="/apaf-view-ui/js/manageViews.js"></script>
+	</body>
+</html>

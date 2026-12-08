@@ -1,0 +1,150 @@
+{
+  "name": "system.dashboard",
+  "version": "1.0.0",
+  "description": "Multi-column KPI dashboard with TabPane and panels",
+  "definition": {
+    "root": {
+      "type": "grid.Row",
+      "children": [
+        {
+          "type": "grid.Cell",
+          "span": 4,
+          "children": [
+            {
+              "id": "kpiUsers",
+              "type": "Card",
+              "version": "1.0.0",
+              "configuration": {
+                "label": "Active Users",
+                "icon": "/uiTools/img/silk/chart_bar.png"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid.Cell",
+          "span": 4,
+          "children": [
+            {
+              "id": "kpiJobs",
+              "type": "Card",
+              "version": "1.0.0",
+              "configuration": {
+                "label": "Scheduled Jobs",
+                "icon": "/uiTools/img/silk/chart_bar.png"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid.Cell",
+          "span": 4,
+          "children": [
+            {
+              "id": "kpiErrors",
+              "type": "Card",
+              "version": "1.0.0",
+              "configuration": {
+                "label": "System Health",
+                "icon": "/uiTools/img/silk/chart_bar.png"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid.Cell",
+          "span": 12,
+          "children": [
+            {
+              "id": "dashboardTabs",
+              "type": "TabPane",
+              "version": "1.0.0",
+              "configuration": {
+                "tabs": [
+                  {
+                    "id": "tabOverview",
+                    "label": "System Overview",
+                    "icon": "/uiTools/img/silk/chart_bar.png"
+                  },
+                  {
+                    "id": "tabSettings",
+                    "label": "Quick Settings",
+                    "icon": "/uiTools/img/silk/cog.png"
+                  }
+                ]
+              },
+              "slots": {
+                "tabOverview": [
+                  {
+                    "type": "grid.Row",
+                    "children": [
+                      {
+                        "type": "grid.Cell",
+                        "span": 12,
+                        "children": [
+                          {
+                            "id": "overviewPanel",
+                            "type": "Panel",
+                            "version": "1.0.0",
+                            "configuration": {
+                              "height": 220
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "tabSettings": [
+                  {
+                    "type": "grid.Row",
+                    "children": [
+                      {
+                        "type": "grid.Cell",
+                        "span": 6,
+                        "children": [
+                          {
+                            "id": "cfgAutoRefresh",
+                            "type": "apaf.Field",
+                            "version": "1.0.0",
+                            "configuration": {
+                              "fieldType": "switch",
+                              "name": "autoRefresh",
+                              "label": "Auto-refresh metrics",
+                              "default": true
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "grid.Cell",
+                        "span": 6,
+                        "children": [
+                          {
+                            "id": "cfgInterval",
+                            "type": "apaf.Field",
+                            "version": "1.0.0",
+                            "configuration": {
+                              "fieldType": "range",
+                              "name": "refreshInterval",
+                              "label": "Refresh Interval (s)",
+                              "min": 5,
+                              "max": 60,
+                              "step": 5,
+                              "default": 30,
+                              "renderer": "@ + ' s'"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

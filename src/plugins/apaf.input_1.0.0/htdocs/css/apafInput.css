@@ -1,0 +1,62 @@
+/*
+ * apafInput.css - Styling of the APAF standalone input fields (apaf.Field)
+ * Copyright 2026 Nicolas Renaudet - All rights reserved
+ */
+
+.apaf-field {
+	margin-bottom: 8px;
+}
+
+.apaf-field-left {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.apaf-field-left .apaf-field-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.apaf-field-labelbox {
+	font-weight: bold;
+}
+
+.apaf-field-left .apaf-field-labelbox {
+	text-align: right;
+	padding-top: 6px;
+}
+
+.apaf-field-line {
+	display: flex;
+	align-items: center;
+}
+
+.apaf-field-site {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.apaf-field-required {
+	color: red;
+}
+
+.apaf-field-help-btn img {
+	padding-bottom: 5px;
+}
+
+.apaf-field-error {
+	display: none;
+	color: #dc3545;
+	font-size: 0.85em;
+	margin-top: 2px;
+}
+
+.apaf-field-check {
+	margin-top: 4px;
+}
+
+.apaf-field-unsupported {
+	color: #dc3545;
+	font-style: italic;
+}

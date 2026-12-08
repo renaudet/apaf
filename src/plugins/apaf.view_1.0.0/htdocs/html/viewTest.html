@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="APAF Views - Execution Engine Test Page">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2026 Nicolas Renaudet - All rights reserved">
+		<meta charset="UTF-8">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+	    <meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link rel="icon" type="image/png" href="/apaf-branding/img/apaf-logo.png?version=1.0"/>
+		<link href="/css/bootstrap.min.css" rel="stylesheet">
+		<link href="/resources/css/apaf.css" rel="stylesheet">
+		<link href="/apaf-view-ui/css/apafView.css" rel="stylesheet">
+		<title>APAF Views &mdash; Engine Test</title>
+		<style>
+			body {
+				padding: 15px;
+				background-color: #f5f6f8;
+			}
+			.test-card {
+				background: #fff;
+				border: 1px solid #d0d7de;
+				border-radius: 6px;
+				padding: 15px;
+				margin-bottom: 15px;
+			}
+			.test-header {
+				border-bottom: 1px solid #e1e4e8;
+				padding-bottom: 10px;
+				margin-bottom: 12px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			.view-host-container {
+				border: 1px dashed #0969da;
+				background: #ffffff;
+				padding: 12px;
+				min-height: 180px;
+				border-radius: 4px;
+				margin-bottom: 10px;
+			}
+			.log-console {
+				background: #1e1e1e;
+				color: #d4d4d4;
+				font-family: Consolas, monospace;
+				font-size: 12px;
+				padding: 10px;
+				height: 140px;
+				overflow-y: auto;
+				border-radius: 4px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container-fluid">
+			<div class="test-card">
+				<div class="test-header">
+					<div>
+						<h4 style="margin:0;color:#0969da;"><img src="/uiTools/img/silk/layout.png" style="margin-right:8px;vertical-align:text-bottom;">APAF Views &mdash; Moteur d'ex&eacute;cution <code>apaf.View</code></h4>
+						<div id="scenarioDesc" style="color:#57606a;font-size:13px;margin-top:4px;">Banc de test interactif pour la validation de l'&eacute;tape 3.</div>
+					</div>
+					<div class="d-flex align-items-center gap-2">
+						<select id="scenarioSelect" class="form-select form-select-sm" style="width:380px;"></select>
+						<button id="renderBtn" class="btn btn-sm btn-primary">Rendre la Vue</button>
+						<button id="destroyBtn" class="btn btn-sm btn-outline-danger">D&eacute;truire la Vue</button>
+						<button id="clearLogBtn" class="btn btn-sm btn-outline-secondary">Effacer Logs</button>
+					</div>
+				</div>
+
+				<!-- Target rendering container 1 -->
+				<div class="row">
+					<div class="col-12">
+						<label class="form-label" style="font-size:12px;font-weight:600;color:#57606a;">Zone de rendu principale (#viewContainer) :</label>
+						<div id="viewContainer" class="view-host-container"></div>
+					</div>
+				</div>
+
+				<!-- Target rendering container 2 (for dual instance test) -->
+				<div class="row" id="secondTargetRow" style="display:none;">
+					<div class="col-12">
+						<label class="form-label" style="font-size:12px;font-weight:600;color:#57606a;">Zone de rendu seconde instance (#viewContainer2) :</label>
+						<div id="viewContainer2" class="view-host-container"></div>
+					</div>
+				</div>
+
+				<!-- Logs output -->
+				<div class="row mt-2">
+					<div class="col-12">
+						<label class="form-label" style="font-size:12px;font-weight:600;color:#57606a;">Journal d'ex&eacute;cution :</label>
+						<div id="testLogs" class="log-console"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="/js/jquery-3.6.3.min.js"></script>
+		<script src="/js/bootstrap.bundle.min.js"></script>
+		<script src="/uiTools/js/npaUiCore.js"></script>
+		<script src="/resources/js/utils/apafUtils.js"></script>
+		<script src="/apaf-view-ui/js/apafView.js"></script>
+		<script src="/apaf-view-ui/js/viewTest.js"></script>
+	</body>
+</html>

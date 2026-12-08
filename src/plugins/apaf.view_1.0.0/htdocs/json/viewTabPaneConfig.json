@@ -1,0 +1,21 @@
+{
+    "id": "viewTabPane",
+    "version": "1.0.0",
+    "type": "TabPane",
+    "configuration": {
+        "tabs": [
+            {
+                "id": "form",
+                "label": "@apaf.page.views.tab.form"
+            },
+            {
+                "id": "preview",
+                "label": "@apaf.page.views.tab.preview"
+            },
+            {
+                "id": "json",
+                "label": "@apaf.page.views.tab.json"
+            }
+        ]
+    }
+}

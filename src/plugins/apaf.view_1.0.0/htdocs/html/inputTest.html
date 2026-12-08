@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="APAF Views - Input Fields Test Page">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2026 Nicolas Renaudet - All rights reserved">
+		<meta charset="UTF-8">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+	    <meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link rel="icon" type="image/png" href="/apaf-branding/img/apaf-logo.png?version=1.0"/>
+		<link href="/css/bootstrap.min.css" rel="stylesheet">
+		<link href="/resources/css/apaf.css" rel="stylesheet">
+		<link href="/apaf-view-ui/css/apafView.css" rel="stylesheet">
+		<title>APAF Views &mdash; Input Fields Test</title>
+		<style>
+			body {
+				padding: 15px;
+				background-color: #f5f6f8;
+			}
+			.test-card {
+				background: #fff;
+				border: 1px solid #d0d7de;
+				border-radius: 6px;
+				padding: 15px;
+				margin-bottom: 15px;
+			}
+			.test-header {
+				border-bottom: 1px solid #e1e4e8;
+				padding-bottom: 10px;
+				margin-bottom: 12px;
+			}
+			.test-zone {
+				border: 1px dashed #0969da;
+				background: #ffffff;
+				padding: 12px;
+				min-height: 80px;
+				border-radius: 4px;
+				margin-bottom: 10px;
+			}
+			.test-zone-title {
+				font-size: 12px;
+				font-weight: 600;
+				color: #57606a;
+			}
+			.log-console {
+				background: #1e1e1e;
+				color: #d4d4d4;
+				font-family: Consolas, monospace;
+				font-size: 12px;
+				padding: 10px;
+				height: 160px;
+				overflow-y: auto;
+				border-radius: 4px;
+			}
+			.check-console {
+				font-family: Consolas, monospace;
+				font-size: 12px;
+				padding: 10px;
+				background: #f6f8fa;
+				border: 1px solid #d0d7de;
+				border-radius: 4px;
+				min-height: 40px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container-fluid">
+			<div class="test-card">
+				<div class="test-header">
+					<h4 style="margin:0;color:#0969da;"><img src="/uiTools/img/silk/textfield.png" style="margin-right:8px;vertical-align:text-bottom;"><span id="pageTitle"></span></h4>
+					<div id="pageDescription" style="color:#57606a;font-size:13px;margin-top:4px;"></div>
+				</div>
+
+				<div class="d-flex align-items-center gap-2 mb-3">
+					<button id="runChecksBtn" class="btn btn-sm btn-success"></button>
+					<span id="checkSummary" style="font-weight:600;"></span>
+				</div>
+				<div id="checkResults" class="check-console mb-3"></div>
+
+				<h6 id="standaloneTitle"></h6>
+				<div id="standaloneZone" class="test-zone">
+					<div id="saName"></div>
+					<div id="saSince"></div>
+					<div id="saActive"></div>
+				</div>
+
+				<h6 id="viewTitle"></h6>
+				<div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+					<select id="scenarioSelect" class="form-select form-select-sm" style="width:380px;"></select>
+					<button id="renderBtn" class="btn btn-sm btn-primary"></button>
+					<button id="destroyBtn" class="btn btn-sm btn-outline-danger"></button>
+					<button id="setDataBtn" class="btn btn-sm btn-outline-secondary"></button>
+					<button id="getDataBtn" class="btn btn-sm btn-outline-secondary"></button>
+					<button id="isValidBtn" class="btn btn-sm btn-outline-secondary"></button>
+					<button id="editOnBtn" class="btn btn-sm btn-outline-secondary"></button>
+					<button id="editOffBtn" class="btn btn-sm btn-outline-secondary"></button>
+					<button id="selectBtn" class="btn btn-sm btn-outline-secondary"></button>
+				</div>
+				<div id="viewContainer" class="test-zone"></div>
+
+				<div class="d-flex align-items-center justify-content-between mt-2">
+					<label id="logTitle" class="test-zone-title"></label>
+					<button id="clearLogBtn" class="btn btn-sm btn-outline-secondary"></button>
+				</div>
+				<div id="testLogs" class="log-console"></div>
+			</div>
+
+			<!-- Containers of the automated checks (hidden) -->
+			<div id="checkArea" style="position:absolute;left:-10000px;top:0;width:900px;">
+				<div id="chkField1"></div>
+				<div id="chkField2"></div>
+				<div id="chkField3"></div>
+				<div id="chkField4"></div>
+				<div id="chkRefForm"></div>
+				<div id="chkManager"></div>
+				<div id="chkViewA"></div>
+				<div id="chkViewB"></div>
+			</div>
+		</div>
+
+		<script src="/js/jquery-3.6.3.min.js"></script>
+		<script src="/js/bootstrap.bundle.min.js"></script>
+		<script src="/uiTools/js/npaUiCore.js"></script>
+		<script src="/resources/js/utils/apafUtils.js"></script>
+		<script src="/apaf-view-ui/js/inputTypesTest.js"></script>
+		<script src="/apaf-view-ui/js/inputTest.js"></script>
+	</body>
+</html>

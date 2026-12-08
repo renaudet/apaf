@@ -1,0 +1,392 @@
+{
+  "id": "apaf.view",
+  "name": "View model handler for APAF",
+  "version": "1.0.0",
+  "plugin": "plugin.js",
+  "requires": [
+  	{"type": "plugin","id": "npa.core","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.logging","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.ui.locale","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.http","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.mcp","version": "1.0.0"},
+  	{"type": "plugin","id": "apaf.datatype","version": "1.0.0"},
+  	{"type": "plugin","id": "apaf.security","version": "1.0.0"},
+  	{"type": "plugin","id": "apaf.menu","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.ui.tools.core","version": "1.0.0"},
+  	{"type": "plugin","id": "apaf.input","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.documentation","version": "1.0.0"}
+  ],
+  "extends": [
+  	{
+  		"point": "npa.log.provider",
+  		"id": "apaf.view.logger",
+  		"dir": "apaf.view"
+  	},
+  	{
+  		"point": "npa.http.static",
+  		"id": "apaf.view.htdocs",
+  		"path": "/apaf-view-ui",
+  		"localDir": "htdocs"
+  	},
+  	{
+  		"point": "npa.http.router",
+  		"id": "apaf.view.router",
+  		"path": "/apaf-view"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.view.locale.provider.enUS",
+  		"path": "i18n/apaf_view_en-US.locale",
+  		"locale": "en-US"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.view.locale.provider.en",
+  		"path": "i18n/apaf_view_en-US.locale",
+  		"locale": "en"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.view.locale.provider.frFR",
+  		"path": "i18n/apaf_view_fr-FR.locale",
+  		"locale": "fr-FR"
+  	},
+  	{
+  		"point": "npa.ui.locale.provider",
+  		"id": "apaf.view.locale.provider.fr",
+  		"path": "i18n/apaf_view_fr-FR.locale",
+  		"locale": "fr"
+  	},
+  	{
+  		"point": "apaf.datatype.base.datatype",
+  		"id": "apaf.view.datatype.view",
+  		"datatype": {
+  			"id": "view",
+  			"name": "View",
+  			"builtIn": true,
+  			"persistent": true,
+  			"database": "apaf_views",
+  			"fields": [
+	    		{
+	    			"name": "name",
+	    			"label": "@apaf.view.name",
+	    			"required": true,
+	    			"size": 6
+	    		},
+	    		{
+	    			"name": "version",
+	    			"label": "@apaf.view.version",
+	    			"required": true,
+	    			"size": 2
+	    		},
+	    		{
+	    			"name": "description",
+	    			"label": "@apaf.view.description",
+	    			"required": false,
+	    			"size": 8
+	    		},
+	    		{
+	    			"name": "datatype",
+	    			"label": "@apaf.view.datatype",
+	    			"required": false,
+	    			"size": 4,
+	    			"help": "@apaf.view.datatype.help"
+	    		},
+	    		{
+	    			"name": "definition",
+	    			"label": "@apaf.view.definition",
+	    			"required": false,
+	    			"type": "json",
+	    			"jsonData": true
+	    		}
+  			]
+  		}
+  	},
+  	{
+  		"point": "apaf.menu.item.provider",
+  		"id": "apaf.view.menu.item",
+  		"menu": "developmentMenuPlaceholder",
+  		"securityRole": "developer",
+  		"item": {
+  			"id": "manageViews",
+  			"label": "@apaf.view.menu.label",
+  			"actionId": "redirect",
+  			"icon": "/uiTools/img/silk/layout.png",
+  			"uri": "/apaf-view-ui/html/manageViews.html"
+  		}
+  	},
+  	{
+  		"point": "npa.ui.tools.core.component",
+  		"id": "apaf.view.component.view",
+  		"namespace": "apaf",
+  		"name": "View",
+  		"version": "1.0.0",
+  		"dependency": "/apaf-view-ui/js/apafView.js"
+  	},
+  	{
+  		"point": "npa.mcp.tool",
+  		"id": "apaf.view.tool.queryView",
+  		"apiId": "apaf.view.query.view.handler"
+  	},
+  	{
+  		"point": "npa.mcp.tool",
+  		"id": "apaf.view.tool.findView",
+  		"apiId": "apaf.view.find.view.handler"
+  	},
+  	{
+  		"point": "npa.mcp.tool",
+  		"id": "apaf.view.tool.createView",
+  		"apiId": "apaf.view.create.view.handler"
+  	},
+  	{
+  		"point": "npa.mcp.tool",
+  		"id": "apaf.view.tool.updateView",
+  		"apiId": "apaf.view.update.view.handler"
+  	},
+  	{
+  		"point": "npa.http.handler",
+  		"id": "apaf.view.query.view.handler",
+  		"router": "apaf.view.router",
+  		"method": "POST",
+  		"schema": "/view/query",
+  		"handler": "queryViewHandler",
+  		"securityRole": "developer",
+  		"description": "Query the list of APAF views",
+  		"input": {"selector": {"$and": [{"name": {"$regex": "abcd"}},{"version": {"$eq": "1.0.0"}}]}},
+  		"apidoc": {
+  			"openapi": "3.1.0",
+  			"info": {"title": "View Query", "version": "1.0.0"},
+  			"paths": {
+  				"/apaf-view/view/query": {
+  					"post": {
+  						"operationId": "queryViews",
+  						"summary": "Query the list of APAF views",
+  						"description": "Returns a list of APAF View records matching the given CouchDB Mango selector. Pass an empty body to retrieve all views.",
+  						"requestBody": {
+  							"required": false,
+  							"content": {
+  								"application/json": {
+  									"schema": {
+  										"type": "object",
+  										"properties": {
+  											"selector": {
+  												"type": "object",
+  												"description": "CouchDB Mango selector to filter views, e.g. {\"name\":{\"$eq\":\"customer.master-detail\"}}"
+  											},
+  											"fields": {
+  												"type": "array",
+  												"description": "Optional list of fields to return (projection)"
+  											}
+  										}
+  									}
+  								}
+  							}
+  						}
+  					}
+  				}
+  			}
+  		}
+  	},
+  	{
+  		"point": "npa.http.handler",
+  		"id": "apaf.view.create.view.handler",
+  		"router": "apaf.view.router",
+  		"method": "POST",
+  		"schema": "/view",
+  		"handler": "createViewHandler",
+  		"securityRole": "developer",
+  		"description": "Create a new APAF view record",
+  		"input": {"name": "abcd","version": "1.0.0","description": "abcd","definition": {"root": {"type": "grid.Row","children": []}}},
+  		"apidoc": {
+  			"openapi": "3.1.0",
+  			"info": {"title": "View Create", "version": "1.0.0"},
+  			"paths": {
+  				"/apaf-view/view": {
+  					"post": {
+  						"operationId": "createView",
+  						"summary": "Create a new APAF view",
+  						"description": "Creates a new APAF View record. The pair (name, version) must be unique. The version must be formatted as a.b.c (digits only).",
+  						"requestBody": {
+  							"required": true,
+  							"content": {
+  								"application/json": {
+  									"schema": {
+  										"type": "object",
+  										"required": ["name", "version"],
+  										"properties": {
+  											"name": {"type": "string", "description": "Name of the view, e.g. customer.master-detail"},
+  											"version": {"type": "string", "description": "Version string formatted as a.b.c, e.g. 1.0.0"},
+  											"description": {"type": "string", "description": "Short description"},
+  											"datatype": {"type": "string", "description": "Optional name of the datatype the view is associated with"},
+  											"definition": {"type": "object", "description": "View definition: an object with an optional 'params' array and a 'root' node (an object with a 'type' property)"}
+  										}
+  									}
+  								}
+  							}
+  						}
+  					}
+  				}
+  			}
+  		}
+  	},
+  	{
+  		"point": "npa.http.handler",
+  		"id": "apaf.view.update.view.handler",
+  		"router": "apaf.view.router",
+  		"method": "PUT",
+  		"schema": "/view",
+  		"handler": "updateViewHandler",
+  		"securityRole": "developer",
+  		"description": "Update an existing APAF view record",
+  		"input": {"id": "abcd-abcd-abcd-abcd","name": "abcd","version": "1.0.0","description": "abcd","definition": {"root": {"type": "grid.Row","children": []}}},
+  		"apidoc": {
+  			"openapi": "3.1.0",
+  			"info": {"title": "View Update", "version": "1.0.0"},
+  			"paths": {
+  				"/apaf-view/view": {
+  					"put": {
+  						"operationId": "updateView",
+  						"summary": "Update an existing APAF view",
+  						"description": "Updates an existing APAF View record. The record must include its id and _rev fields as well as name and version. The pair (name, version) must remain unique.",
+  						"requestBody": {
+  							"required": true,
+  							"content": {
+  								"application/json": {
+  									"schema": {
+  										"type": "object",
+  										"required": ["id", "_rev", "name", "version"],
+  										"properties": {
+  											"id": {"type": "string", "description": "UUID of the view to update"},
+  											"_rev": {"type": "string", "description": "CouchDB revision token for optimistic concurrency"},
+  											"name": {"type": "string", "description": "Name of the view"},
+  											"version": {"type": "string", "description": "Version string formatted as a.b.c, e.g. 1.0.0"},
+  											"description": {"type": "string", "description": "Short description"},
+  											"datatype": {"type": "string", "description": "Optional name of the datatype the view is associated with"},
+  											"definition": {"type": "object", "description": "View definition: an object with an optional 'params' array and a 'root' node (an object with a 'type' property)"}
+  										}
+  									}
+  								}
+  							}
+  						}
+  					}
+  				}
+  			}
+  		}
+  	},
+  	{
+  		"point": "npa.http.handler",
+  		"id": "apaf.view.delete.view.handler",
+  		"router": "apaf.view.router",
+  		"method": "DELETE",
+  		"schema": "/view/:id",
+  		"handler": "deleteViewHandler",
+  		"securityRole": "developer",
+  		"description": "Delete an existing APAF view given its uuid",
+  		"input": {}
+  	},
+  	{
+  		"point": "npa.http.handler",
+  		"id": "apaf.view.find.view.handler",
+  		"router": "apaf.view.router",
+  		"method": "GET",
+  		"schema": "/view/:id",
+  		"handler": "findViewHandler",
+  		"securityRole": "operator",
+  		"description": "Get an existing APAF view given its uuid",
+  		"input": "",
+  		"apidoc": {
+  			"openapi": "3.1.0",
+  			"info": {"title": "View Find", "version": "1.0.0"},
+  			"paths": {
+  				"/apaf-view/view/{id}": {
+  					"get": {
+  						"operationId": "findView",
+  						"summary": "Get an APAF view by UUID",
+  						"description": "Returns a single APAF View record given its UUID.",
+  						"parameters": [
+  							{
+  								"name": "id",
+  								"in": "path",
+  								"required": true,
+  								"description": "UUID of the view to retrieve",
+  								"schema": {"type": "string"}
+  							}
+  						]
+  					}
+  				}
+  			}
+  		}
+  	},
+  	{
+  		"point": "npa.http.handler",
+  		"id": "apaf.view.get.descriptors.handler",
+  		"router": "apaf.view.router",
+  		"method": "GET",
+  		"schema": "/descriptors",
+  		"handler": "getDescriptorsHandler",
+  		"securityRole": "operator",
+  		"description": "Get the component descriptors of the view editor",
+  		"input": "",
+  		"apidoc": {
+  			"openapi": "3.1.0",
+  			"info": {"title": "View Descriptors", "version": "1.0.0"},
+  			"paths": {
+  				"/apaf-view/descriptors": {
+  					"get": {
+  						"operationId": "getViewDescriptors",
+  						"summary": "Get the APAF view component descriptors",
+  						"description": "Returns the descriptors of the components usable in a view (standard components and one entry per apaf.Field type): category, container slots, default node, properties, events. The descriptors are contributed to the extension point apaf.view.component.descriptor."
+  					}
+  				}
+  			}
+  		}
+  	},
+  	{
+  		"point": "npa.mcp.tool",
+  		"id": "apaf.view.tool.getViewDescriptors",
+  		"apiId": "apaf.view.get.descriptors.handler"
+  	},
+  	{
+  		"point": "apaf.view.component.descriptor",
+  		"id": "apaf.view.descriptors.base",
+  		"path": "htdocs/descriptors/base.json"
+  	},
+  	{
+  		"point": "apaf.view.component.descriptor",
+  		"id": "apaf.view.descriptors.layout",
+  		"path": "htdocs/descriptors/layout.json"
+  	},
+  	{
+  		"point": "apaf.view.component.descriptor",
+  		"id": "apaf.view.descriptors.core",
+  		"path": "htdocs/descriptors/core.json"
+  	},
+  	{
+  		"point": "apaf.view.component.descriptor",
+  		"id": "apaf.view.descriptors.apaf",
+  		"path": "htdocs/descriptors/apaf.json"
+  	},
+  	{
+  		"point": "apaf.view.component.descriptor",
+  		"id": "apaf.view.descriptors.fields",
+  		"path": "htdocs/descriptors/fields.json"
+  	},
+  	{
+  		"point": "npa.http.static",
+  		"id": "apaf.view.doc.htdocs",
+  		"path": "/apaf-view-doc",
+  		"localDir": "htdocs/docs"
+  	},
+  	{
+  		"point": "npa.documentation.page",
+  		"id": "apaf.view.doc",
+  		"label": "apaf.view - Views",
+  		"category": "APAF Framework",
+  		"subcategory": "Development",
+  		"url": "/apaf-view-doc/apafView.html"
+  	}
+  ],
+  "provides": [
+  	{"id": "apaf.view.component.descriptor"}
+  ]
+}

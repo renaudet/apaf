@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="APAF Views - Visual Editor Test Page">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2025 Nicolas Renaudet - All rights reserved">
+		<meta charset="UTF-8">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+	    <meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link rel="icon" type="image/png" href="/apaf-branding/img/apaf-logo.png?version=1.0"/>
+		<link href="/css/bootstrap.min.css" rel="stylesheet">
+		<link href="/resources/css/apaf.css" rel="stylesheet">
+		<link href="/apaf-view-ui/css/apafView.css" rel="stylesheet">
+		<link href="/apaf-view-ui/css/apafViewEditor.css" rel="stylesheet">
+		<title>APAF Views &mdash; Visual Editor Test</title>
+		<style>
+			body {
+				padding: 15px;
+				background-color: #f5f6f8;
+			}
+			.test-card {
+				background: #fff;
+				border: 1px solid #d0d7de;
+				border-radius: 6px;
+				padding: 15px;
+				margin-bottom: 15px;
+			}
+			.log-console {
+				background: #1e1e1e;
+				color: #d4d4d4;
+				font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+				font-size: 12px;
+				padding: 10px;
+				height: 200px;
+				overflow-y: auto;
+				border-radius: 4px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="test-card">
+			<div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+				<h4><img src="/uiTools/img/silk/layout_edit.png" style="width:20px; height:20px; margin-right:8px;"> APAF Visual View Editor &mdash; Automated Test Suite</h4>
+				<button id="runTestsBtn" class="btn btn-primary btn-sm"><i class="glyphicon glyphicon-play"></i> Lancer les tests</button>
+			</div>
+			<div id="resultsSummary" class="alert alert-info py-2 mb-3">Cliquez sur &laquo; Lancer les tests &raquo; ou chargez avec <code>?autorun=1</code>.</div>
+			<div class="log-console" id="testConsole"></div>
+		</div>
+
+		<div class="test-card">
+			<h5>Zone de rendu de l'éditeur (Test Target)</h5>
+			<div id="editorContainer" style="height: 600px;"></div>
+		</div>
+
+		<script src="/js/jquery-3.6.3.min.js"></script>
+		<script src="/js/bootstrap.bundle.min.js"></script>
+		<script src="/uiTools/js/npaUiCore.js"></script>
+		<script src="/resources/js/utils/apafUtils.js"></script>
+		<script src="/apaf-view-ui/js/apafViewDescriptors.js"></script>
+		<script src="/apaf-view-ui/js/apafViewEditModel.js"></script>
+		<script src="/apaf-view-ui/js/apafViewDnd.js"></script>
+		<script src="/apaf-view-ui/js/apafViewResize.js"></script>
+		<script src="/apaf-view-ui/js/apafViewGenerator.js"></script>
+		<script src="/apaf-view-ui/js/apafViewWiring.js"></script>
+		<script src="/apaf-view-ui/js/apafViewEditor.js"></script>
+		<script src="/apaf-view-ui/js/editorTest.js"></script>
+		<script>
+			function runTests() {
+				$('#testConsole').empty();
+				$('#resultsSummary').removeClass('alert-success alert-danger alert-info').addClass('alert-secondary').text('Exécution des tests en cours...');
+				
+				editorTest.runAllTests('#editorContainer', function(res) {
+					var $c = $('#testConsole');
+					for(var i=0; i<res.logs.length; i++) {
+						var line = res.logs[i];
+						var color = line.indexOf('[FAIL]') !== -1 ? '#f85149' : (line.indexOf('[OK]') !== -1 ? '#3fb950' : '#8b949e');
+						$c.append('<div style="color:' + color + ';">' + line + '</div>');
+					}
+					$c.scrollTop($c[0].scrollHeight);
+					
+					if (res.failed === 0) {
+						$('#resultsSummary').removeClass('alert-secondary').addClass('alert-success')
+							.html('<strong>Succès complet :</strong> ' + res.passed + ' contrôles passés avec succès (0 échec).');
+					} else {
+						$('#resultsSummary').removeClass('alert-secondary').addClass('alert-danger')
+							.html('<strong>Échecs détectés :</strong> ' + res.failed + ' échec(s) sur ' + (res.passed + res.failed) + ' contrôles.');
+					}
+				});
+			}
+
+			$(document).ready(function() {
+				$('#runTestsBtn').on('click', runTests);
+				if (window.location.search.indexOf('autorun=1') !== -1) {
+					setTimeout(runTests, 300);
+				}
+			});
+		</script>
+	</body>
+</html>

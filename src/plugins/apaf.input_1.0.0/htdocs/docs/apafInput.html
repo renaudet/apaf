@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="APAF Documentation - apaf.input plugin">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2025-2026 Nicolas Renaudet - All rights reserved">
+		<meta charset="UTF-8">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+		<meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link href="/npa-documentation/css/npaDocumentation.css" rel="stylesheet">
+		<title>apaf.input - Input Fields</title>
+	</head>
+	<body>
+
+		<h1>apaf.input &mdash; Input Fields</h1>
+
+		<h2>Overview</h2>
+
+		The <b>apaf.input</b> plugin delivers the <b>standalone input fields</b> of APAF: the <code>apaf.Field</code>
+		npaUi component, and the <i>data scopes</i> that group fields the way a <code>Form</code> does. A field can be
+		used alone in any page or application (<code>getValue()</code> / <code>setValue()</code> and a
+		<code>change</code> event), or placed in a view (<code>apaf.view</code> plugin) where it freely mixes with the
+		layout nodes (<code>grid.Row</code>, <code>grid.Cell</code>, tabs, accordions...).
+
+		<p>The plugin derives from the fields of <code>DatatypeForm</code> (<code>apaf.user.datatype</code> plugin), which
+		is left untouched: input cores and layout are separated, so that the same code serves every
+		field type.</p>
+
+		<h2>Component &mdash; <code>apaf.Field</code></h2>
+
+		One single component, parameterised by <code>fieldType</code>. Supported types:
+		<table>
+			<thead><tr><th>fieldType</th><th>Value</th><th>Description</th></tr></thead>
+			<tbody>
+				<tr><td><code>text</code> (default)</td><td>string</td><td>Single-line text input</td></tr>
+				<tr><td><code>password</code></td><td>string</td><td>Masked text input. <code>minimumLength</code> rejects a non-empty value that is too short</td></tr>
+				<tr><td><code>passwordCheck</code></td><td>string</td><td>Masked text input. Companion confirmation for a <code>password</code> field (referenced by <code>checkField</code>, defaults to <code>password</code>). Compares its value against the target password field; not persisted by <code>assignData</code></td></tr>
+				<tr><td><code>url</code></td><td>string</td><td>Text input. When the field is read-only the url is displayed as a link (<code>javascript:</code> urls are never linked)</td></tr>
+				<tr><td><code>integer</code></td><td>number or <code>null</code></td><td>Number input. <code>getValue()</code> is <code>null</code> when the input is empty; <code>assignData</code> then writes <code>default</code>, or 0 without default</td></tr>
+				<tr><td><code>date</code></td><td>string</td><td>Date picker. Typed and displayed with <code>displayFormat</code>, stored with <code>storageFormat</code> (moment.js formats, default <code>YYYY/MM/DD</code>)</td></tr>
+				<tr><td><code>timestamp</code></td><td>string</td><td>Read-only display of a date and time (<code>displayFormat</code> / <code>storageFormat</code>, default <code>YYYY/MM/DD HH:mm:ss</code>). <code>assignData</code> writes the current moment, whatever the input</td></tr>
+				<tr><td><code>check</code>, <code>option</code></td><td>boolean</td><td>Check box. Its label is displayed after the box by default</td></tr>
+				<tr><td><code>switch</code></td><td>boolean</td><td>Same as <code>check</code>, displayed as a toggle</td></tr>
+				<tr><td><code>radio</code></td><td>string or <code>undefined</code></td><td>Radio buttons built from <code>choices</code>; <code>undefined</code> when nothing is selected</td></tr>
+				<tr><td><code>select</code></td><td>string</td><td>Drop-down list built from <code>values</code> and/or <code>datasource</code>. Empty string when nothing is selected</td></tr>
+				<tr><td><code>color</code></td><td>string</td><td>Color picker (<code>#rrggbb</code>)</td></tr>
+				<tr><td><code>range</code></td><td>integer</td><td>Slider. The current value is displayed next to it</td></tr>
+				<tr><td><code>textarea</code></td><td>string</td><td>Multi-line text input</td></tr>
+				<tr><td><code>richText</code></td><td>string (HTML)</td><td>Rich text editor (<code>RichTextEditor</code> with the <code>NpaEditorControls</code> toolbar, as the <code>richText</code> field of <code>Form</code> / <code>DatatypeForm</code>, without the button bar). The value is the HTML of the text. Read-only until the field is editable. Empty text is rejected when <code>required</code></td></tr>
+				<tr><td><code>json</code></td><td>string (or object with <code>jsonData</code>)</td><td>CodeMirror source editor, JSON mode. The source is validated with <code>JSON.parse</code> and the error is displayed under the editor. Empty value: <code>{&nbsp;}</code></td></tr>
+				<tr><td><code>javascript</code></td><td>string</td><td>CodeMirror source editor, JavaScript mode. The source is not validated. Empty value: a comment line</td></tr>
+				<tr><td><code>button</code></td><td>none</td><td>Button. It carries no value: <code>assignData</code> writes nothing</td></tr>
+				<tr><td><code>array</code></td><td>array</td><td>List/array editor with add, edit, delete and reorder controls (items are strings, numbers, or JSON objects). <code>rows</code> configures the select list height</td></tr>
+				<tr><td><code>upload</code></td><td>string or array</td><td>File upload/attachment field with manual picker, multiple file selection support (<code>allowMultiple</code>) and uploaded file list badges</td></tr>
+				<tr><td><code>reference</code></td><td>string or array</td><td>Reference selector (single ID or multiple IDs with <code>multiple</code>) with datasource query support and search picker modal</td></tr>
+			</tbody>
+		</table>
+
+		<h3>Configuration</h3>
+
+		<table>
+			<thead><tr><th>Property</th><th>Description</th></tr></thead>
+			<tbody>
+				<tr><td><code>fieldType</code></td><td>One of the 22 supported types above. An unknown type displays an error message instead of the field</td></tr>
+				<tr><td><code>name</code></td><td>Name of the field in the data object of its scope. Defaults to the component id</td></tr>
+				<tr><td><code>label</code></td><td>Label. May be a localization reference (<code>@some.key</code>)</td></tr>
+				<tr><td><code>labelPosition</code></td><td><code>left</code>, <code>top</code>, <code>hidden</code> or <code>after</code> (see below)</td></tr>
+				<tr><td><code>labelWidth</code></td><td>Width of the label when it is on the left: a number (percent) or a CSS width. Default <code>30%</code></td></tr>
+				<tr><td><code>help</code></td><td>Help text. A help button next to the label shows or hides it</td></tr>
+				<tr><td><code>placeholder</code></td><td>Placeholder of the input (text, password, url, integer, date, textarea)</td></tr>
+				<tr><td><code>default</code></td><td>Initial value when the scope provides none</td></tr>
+				<tr><td><code>required</code></td><td>Requires a value: a marker is added to the label and <code>isValid()</code> fails when the field is empty. Ignored (no marker, always valid) by <code>check</code>, <code>option</code>, <code>switch</code>, <code>radio</code>, <code>color</code>, <code>range</code>, <code>timestamp</code> and <code>button</code>. On a <code>select</code> it also removes the empty first option</td></tr>
+				<tr><td><code>editable</code></td><td><code>false</code> makes the field read-only. Default <code>true</code></td></tr>
+				<tr><td><code>mode</code></td><td><code>view</code> forces the field read-only whatever the edit mode of its scope</td></tr>
+				<tr><td><code>displayFormat</code>, <code>storageFormat</code></td><td>Date formats (types <code>date</code> and <code>timestamp</code>)</td></tr>
+				<tr><td><code>minimumLength</code></td><td>Minimum length of a non-empty value (<code>password</code>)</td></tr>
+				<tr><td><code>checkField</code></td><td>Name of the target password field to confirm (type <code>passwordCheck</code>, default <code>password</code>)</td></tr>
+				<tr><td><code>choices</code></td><td><code>[{"label": "Male", "value": "male"}, ...]</code> (<code>radio</code>). The labels may be localization references</td></tr>
+				<tr><td><code>values</code></td><td>Options of a <code>select</code>: strings, or <code>{"label", "value"}</code> objects</td></tr>
+				<tr><td><code>datasource</code>, <code>renderer</code></td><td>Options of a <code>select</code> read from a service, see <i>Select datasource</i></td></tr>
+				<tr><td><code>min</code>, <code>max</code>, <code>step</code></td><td>Bounds and step of a <code>range</code> (defaults 0, 100, 1; <code>default</code> defaults to <code>min</code>)</td></tr>
+				<tr><td><code>renderer</code> (range)</td><td>Expression that formats the value displayed next to the slider, <code>@</code> standing for the value: <code>"@ + '%'"</code>. A faulty expression displays the raw value</td></tr>
+				<tr><td><code>rows</code>, <code>style</code></td><td>Number of rows (default 3) and CSS style of a <code>textarea</code> or <code>array</code> list</td></tr>
+				<tr><td><code>height</code></td><td>Height in pixels of a <code>richText</code>, <code>json</code> or <code>javascript</code> editor (default 300; the measured height may differ by a couple of pixels because of the CodeMirror border)</td></tr>
+				<tr><td><code>jsonData</code></td><td><code>json</code> only. When <code>true</code>, the data of the scope holds the parsed object instead of its text: <code>assignData</code> writes the parsed object and <code>setData</code> displays it formatted</td></tr>
+				<tr><td><code>folder</code>, <code>allowMultiple</code>, <code>uploadButtonLabel</code></td><td>Target workspace folder, multiple files flag, and custom button label for <code>upload</code></td></tr>
+				<tr><td><code>multiple</code>, <code>datasource</code></td><td>Multiple selection flag and datasource configuration for <code>reference</code></td></tr>
+				<tr><td><code>buttonType</code>, <code>actionId</code></td><td>Bootstrap style (<code>primary</code>, <code>warning</code>...; default <code>primary</code>) and action fired by a <code>button</code>, see <i>Button</i></td></tr>
+				<tr><td><code>constraint</code>, <code>constrainedBy</code></td><td>Dynamic behaviour, see <i>Constraints</i></td></tr>
+			</tbody>
+		</table>
+
+		<h3>Label Positions</h3>
+
+		<ul>
+			<li><code>left</code>: label and input on the same row.</li>
+			<li><code>top</code>: label above the input (default).</li>
+			<li><code>hidden</code>: no label.</li>
+			<li><code>after</code>: label after the input (default for <code>check</code>, <code>option</code> and <code>switch</code>). A type that does not support it falls back to <code>top</code>.</li>
+		</ul>
+		A field without <code>label</code> shows none. A <code>button</code> never has a separate label: its <code>label</code> is the text of the button.
+
+		<h3>Select datasource</h3>
+
+<pre>"datasource": { "type": "local", "uri": "/some/service", "method": "GET", "adapter": "@.data" }
+"datasource": { "type": "managed", "manager": "customers", "adapter": "@" }
+"renderer": { "value": { "type": "FieldItemRenderer", "field": "name" },
+              "label": { "type": "FieldItemRenderer", "field": "id" } }</pre>
+
+		<ul>
+			<li><code>local</code> (default) calls the service with <code>makeRESTCall</code>, and <code>adapter</code> extracts the list from the response (<code>@</code>).</li>
+			<li><code>managed</code> queries the <code>DataManager</code> component named by <code>manager</code>. In a view, this id is local to the view and is prefixed like the other references.</li>
+			<li>As in <code>Form</code>, <code>renderer.value</code> gives the text of each option (and so its value) and <code>renderer.label</code> its tooltip. Without renderers the default <code>ItemRenderer</code> applies.</li>
+			<li>The options of the datasource are added after those of <code>values</code>. If the service fails, the field is displayed without them and a warning is logged.</li>
+		</ul>
+
+		<h3>Button</h3>
+
+		A click fires <code>npaUi.fireEvent(actionId, {action, field})</code>. In a view the <code>actionId</code> is local
+		to the view and received with <code>view.on('actionId', function(event, view){ ... })</code>. The button follows the
+		edit mode like the other fields: it is disabled while its scope is read-only.
+
+		<h3>Differences with <code>Form</code> and <code>DatatypeForm</code></h3>
+
+		The values read and written by the shared types are identical (checked by the parity tests of
+		<code>inputTest.html</code>). The intended differences are:
+		<ul>
+			<li>Validation errors are displayed under the field and not in a toast; the messages belong to <code>apaf.input</code>.</li>
+			<li>The label can be placed on the left, on top, hidden or after the input; the <code>size</code> property (column width) is ignored: the width is given by the layout of the view (e.g. <code>grid.Cell</code> span 1-12).</li>
+			<li>A <code>passwordCheck</code> companion field is supported with <code>checkField</code>.</li>
+			<li>A <code>range</code> renderer is compiled with <code>new Function</code> and not <code>eval</code>: it cannot reach the local variables of the field.</li>
+			<li>The text of the options of a <code>select</code> and the values of a <code>radio</code> are escaped.</li>
+		</ul>
+
+		<h3>API</h3>
+
+		<table>
+			<thead><tr><th>Method</th><th>Description</th></tr></thead>
+			<tbody>
+				<tr><td><code>getValue()</code> / <code>setValue(value)</code></td><td>Read or set the value. <code>setValue</code> fires no <code>change</code> event</td></tr>
+				<tr><td><code>setEditable(boolean)</code></td><td>Enable or disable the input</td></tr>
+				<tr><td><code>isValid()</code></td><td>Validates the field and displays or clears its error message</td></tr>
+				<tr><td><code>focus()</code>, <code>show()</code>, <code>hide()</code></td><td>Focus and visibility</td></tr>
+				<tr><td><code>on('change', fn)</code></td><td>Registers a listener called with the new value when the user changes the field</td></tr>
+			</tbody>
+		</table>
+
+<pre>npaUi.renderSingleComponent('myDiv', {
+    "id": "birthDate",
+    "type": "apaf.Field",
+    "version": "1.0.0",
+    "configuration": { "fieldType": "date", "label": "Birth date", "displayFormat": "DD/MM/YYYY" }
+}, function(){
+    let field = npaUi.getComponent('birthDate');
+    field.on('change', function(value){ console.log(value); });
+});</pre>
+
+		<h2>Data Scopes</h2>
+
+		A <i>scope</i> (<code>apaf.input.Scope</code>) gathers the fields that share one data object. It exposes the
+		method names of <code>Form</code> and <code>DatatypeForm</code>: <code>setData</code>, <code>getData</code>,
+		<code>assign</code>, <code>setEditMode</code>, <code>isValid</code>, <code>onItemSelected</code>,
+		<code>registerEventListener</code>.
+
+		<ul>
+			<li><b>Implicit scope</b>: in a view, the fields placed outside any <code>grid.Form</code> node belong to a
+			    scope created automatically, one per view instance. <code>view.setData(data)</code> and
+			    <code>view.getData()</code> then work on a free-form layout without any declaration.</li>
+			<li><b>Explicit scope</b>: a <code>grid.Form</code> node (see below) delimits its own scope. Several
+			    <code>grid.Form</code> nodes may live in the same view, and two fields of the same name in two scopes do not
+			    collide.</li>
+			<li>A field used outside a view has no scope.</li>
+		</ul>
+
+		<h3>Node <code>grid.Form</code> (apaf.view)</h3>
+
+<pre>{
+  "id": "customer",
+  "type": "grid.Form",
+  "configuration": { "selectionProvider": "list", "selectionListener": true },
+  "children": [
+    { "type": "grid.Row", "children": [
+      { "type": "grid.Cell", "span": 6, "children": [
+        { "id": "name", "type": "apaf.Field", "version": "1.0.0", "configuration": { "name": "name", "label": "Name", "required": true } } ] },
+      { "type": "grid.Cell", "span": 6, "children": [
+        { "id": "since", "type": "apaf.Field", "version": "1.0.0", "configuration": { "fieldType": "date", "name": "since", "label": "Customer since" } } ] }
+    ] }
+  ]
+}</pre>
+
+		<ul>
+			<li>Without <code>selectionProvider</code>, the scope is editable at once.</li>
+			<li>With <code>selectionProvider</code> (local id of a component of the same view, usually a <code>Datatable</code>),
+			    the scope receives the selected item and stays read-only until <code>setEditMode(true)</code> is called, like a <code>Form</code>.
+			    <code>selectionListener: false</code> disables the listening.</li>
+			<li><code>editable</code> forces the initial editable state of the scope.</li>
+			<li>The scope of a node is read with <code>view.getScope(localId)</code>; <code>view.getScope()</code> returns the implicit scope.</li>
+		</ul>
+
+		<h2>Constraints</h2>
+
+		A field may react to the data of its scope with the same convention as <code>Form</code>:
+		<code>@</code> stands for the data object and <code>#</code> for the field itself.
+
+<pre>{ "fieldType": "date", "name": "since", "constraint": "@.active ? #.show() : #.hide()", "constrainedBy": "active" }</pre>
+
+		The expression is evaluated each time a field of the scope changes (or only when the field named in
+		<code>constrainedBy</code> changes).
+
+		<h2>Internationalization</h2>
+
+		The messages of the plugin (required value, invalid date, unsupported type) are localized in
+		<code>en-US</code> and <code>fr-FR</code>. Labels, help texts and placeholders given in the configuration may be
+		localization references (<code>@key</code>) declared by the plugin that owns the view.
+
+		<h2>Descriptors for the View Editor</h2>
+
+		The 19 types of <code>apaf.Field</code> are described for the view editor by one descriptor each
+		(<code>apaf.Field.text</code>, <code>apaf.Field.select</code>...), selected by the <code>fieldType</code> property. They
+		are contributed by the <code>apaf.view</code> plugin to the extension point
+		<code>apaf.view.component.descriptor</code> (see its documentation, <i>Component Descriptors</i>) and list, for each type,
+		the properties it really reads: the common ones (<code>name</code>, <code>label</code>, <code>labelPosition</code>,
+		<code>required</code>, <code>editable</code>, <code>constraint</code>...) and those of the type
+		(<code>choices</code> for <code>radio</code>, <code>values</code> and <code>datasource</code> for <code>select</code>,
+		<code>min</code> / <code>max</code> / <code>step</code> for <code>range</code>...). A new field type added to this plugin
+		must come with its descriptor.
+
+		<h2>Security Note</h2>
+
+		The <code>constraint</code> expression is evaluated in the browser with <code>eval</code> (as in <code>Form</code>).
+		A view or a page that carries constraints follows the same trust model as code fragments: only developers
+		may write them.
+
+	</body>
+</html>

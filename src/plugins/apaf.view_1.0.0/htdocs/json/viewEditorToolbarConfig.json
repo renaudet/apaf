@@ -1,0 +1,98 @@
+{
+    "id": "viewEditorToolbar",
+    "version": "1.0.0",
+    "type": "Toolbar",
+    "configuration": {
+        "actions": [
+            {
+                "label": "@apaf.view.editor.toolbar.save",
+                "actionId": "save",
+                "icon": "/uiTools/img/silk/disk.png",
+                "enabled": true,
+                "enableOnSelection": true
+            },
+            {
+                "type": "separator"
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.undo",
+                "actionId": "undo",
+                "icon": "/uiTools/img/silk/arrow_undo.png",
+                "enabled": false,
+                "enableOnSelection": true
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.redo",
+                "actionId": "redo",
+                "icon": "/uiTools/img/silk/arrow_redo.png",
+                "enabled": false,
+                "enableOnSelection": true
+            },
+            {
+                "type": "separator"
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.preview",
+                "actionId": "preview",
+                "icon": "/uiTools/img/silk/eye.png",
+                "enabled": true,
+                "enableOnSelection": true
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.generate",
+                "actionId": "generate",
+                "icon": "/uiTools/img/silk/wand.png",
+                "enabled": true,
+                "enableOnSelection": true
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.wiring",
+                "actionId": "wiring",
+                "icon": "/uiTools/img/silk/connect.png",
+                "enabled": true,
+                "enableOnSelection": true
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.metadata",
+                "actionId": "metadata",
+                "icon": "/uiTools/img/silk/cog.png",
+                "enabled": true,
+                "enableOnSelection": true
+            },
+            {
+                "type": "separator"
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.import",
+                "actionId": "import",
+                "icon": "/uiTools/img/silk/page_white_get.png",
+                "enabled": true,
+                "enableOnSelection": true
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.export",
+                "actionId": "export",
+                "icon": "/uiTools/img/silk/page_white_put.png",
+                "enabled": true,
+                "enableOnSelection": true
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.viewJson",
+                "actionId": "viewJson",
+                "icon": "/uiTools/img/silk/page_white_code.png",
+                "enabled": true,
+                "enableOnSelection": true
+            },
+            {
+                "type": "separator"
+            },
+            {
+                "label": "@apaf.view.editor.toolbar.backToViews",
+                "actionId": "backToViews",
+                "icon": "/uiTools/img/silk/application_view_list.png",
+                "enabled": true,
+                "enableOnSelection": true
+            }
+        ]
+    }
+}
