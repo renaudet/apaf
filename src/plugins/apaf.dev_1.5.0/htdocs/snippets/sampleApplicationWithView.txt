@@ -1,0 +1,27 @@
+const MAIN_CARD_ID = 'genericApplicationsCard';
+const VIEW_NAME = 'myView';
+
+// main APAF endpoint for this application
+main = function(){
+   let card = $apaf(MAIN_CARD_ID);
+   let html = '<div id="viewContainer" class="p-2"></div>';
+   card.setContent(html);
+
+   apaf.view.render('#viewContainer', VIEW_NAME, {
+      id: 'appView',
+      params: {}
+   }, function(viewInstance){
+      console.log('View rendered:', viewInstance);
+
+      // Listen to actions emitted by the view (buttons, toolbar actions)
+      viewInstance.on('saveRecord', function(event, view){
+         if(view.isValid()){
+            let data = view.getData();
+            let html = '<div style="font-family: lucida console;">';
+            html += JSON.stringify(data, null, '\t').replace(/\n/g, '<br>').replace(/\t/g, '&nbsp;&nbsp;&nbsp;');
+            html += '</div>';
+            showInfo(html);
+         }
+      });
+   });
+}

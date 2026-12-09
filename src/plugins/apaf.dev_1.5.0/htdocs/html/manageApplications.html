@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="All-Purpose-Application-Framework ManageApplications Page">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2024 Nicolas Renaudet - All rights reserved">
+		<meta charset="ISO-8859-1">
+		<meta http-equiv="Content-Type" content="text/html; ISO-8859-1">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+	    <meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link rel="icon" type="image/png" href="/apaf-branding/img/apaf-logo.png?version=1.0"/>
+		<link href="/css/bootstrap.min.css" rel="stylesheet">
+		<link href="/resources/css/apaf.css" rel="stylesheet">
+		<title>All Purpose Application Framework</title>
+	</head>
+	<body>
+		<div id="dataManagerPlaceholder1" class="npaUi" data-ref="fragmentDataManager"></div>
+		<div id="dataManagerPlaceholder2" class="npaUi" data-ref="applicationDataManager"></div>
+		<div id="dataManagerPlaceholder2" class="npaUi" data-ref="roleDataManager"></div>
+		<div id="dataManagerPlaceholder3" class="npaUi" data-ref="viewDataManager"></div>
+		<div id="navBar" class="npaUi" data-ref="menu"></div>
+		<div id="card" class="npaUi" data-config="/apaf-dev-ui/json/manageApplicationsCardConfig.json">
+			<div class="row">
+				<div class="col-3">
+					<div id="selectionList" class="npaUi" data-config="/apaf-dev-ui/json/applicationsSelectionListConfig.json"></div>
+				</div>
+				<div class="col-9">
+					<div id="tabPanePlaceholder" class="npaUi" data-ref="editorTabPane">
+						<div data-tab-target="form">
+							<div id="toolbar" class="npaUi" data-ref="editingToolbar"></div>
+							<div id="form0" class="npaUi" data-config="/apaf-dev-ui/json/applicationEditForm.json"></div>
+						</div>
+						<div data-tab-target="json">
+							<div id="jsonEditor0" class="npaUi" data-ref="jsonEditor"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- First fragment dialog — labels populated by openFragmentDialog() via npaUi.getLocalizedString() -->
+		<div class="modal fade" id="appFragmentModal" tabindex="-1" aria-labelledby="appFragmentModalLabel" aria-hidden="true" data-bs-backdrop="static">
+		  <div class="modal-dialog modal-lg modal-dialog-centered">
+		    <div class="modal-content">
+		      <div class="modal-header">
+		        <h5 class="modal-title" id="appFragmentModalLabel"></h5>
+		        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+		      </div>
+		      <div class="modal-body">
+		        <p id="appFragmentIntro"></p>
+		        <div class="mb-3">
+		          <label class="form-label fw-bold" for="appFragmentName" id="appFragmentLabelName"></label>
+		          <input type="text" class="form-control form-control-sm" id="appFragmentName">
+		        </div>
+		        <div class="mb-2">
+		          <label class="form-label fw-bold" for="appFragmentDescription" id="appFragmentLabelDescription"></label>
+		          <textarea class="form-control form-control-sm" id="appFragmentDescription" rows="2"></textarea>
+		        </div>
+		      </div>
+		      <div class="modal-footer">
+		        <button type="button" class="btn btn-warning" data-bs-dismiss="modal" id="appFragmentCancel"></button>
+		        <button type="button" class="btn btn-secondary" id="appFragmentSkip"></button>
+		        <button type="button" class="btn btn-primary" id="appFragmentCreate"></button>
+		      </div>
+		    </div>
+		  </div>
+		</div>
+		<div id="notifier" class="npaUi" data-ref="notifier"></div>
+		<script src="/js/jquery-3.6.3.min.js"></script>
+		<script src="/js/bootstrap.bundle.min.js"></script>
+		<script src="/uiTools/js/npaUiCore.js"></script>
+		<script src="/resources/js/utils/apafUtils.js"></script>
+		<script src="/apaf-dev-ui/js/manageApplications.js"></script>
+	</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="description" content="APAF Documentation - apaf.npm.manager plugin">
+		<meta name="Author" lang="fr" content="Nicolas Renaudet">
+		<meta name="Copyright" content="2026 Nicolas Renaudet - All rights reserved">
+		<meta charset="ISO-8859-1">
+		<meta http-equiv="Content-Type" content="text/html; ISO-8859-1">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+	    <meta name='viewport' content='width=device-width, initial-scale=1'>
+		<link href="/npa-documentation/css/npaDocumentation.css" rel="stylesheet">
+		<title>apaf.npm.manager - NPM Package Manager</title>
+	</head>
+	<body>
+
+		<h1>apaf.npm.manager &mdash; NPM Package Manager</h1>
+
+		<h2>Overview</h2>
+
+		The <b>apaf.npm.manager</b> plugin provides an administration interface and REST API for managing
+		server-side Node.js npm package dependencies in APAF.
+		<br><br>
+		It works in conjunction with <b>apaf.updater</b> to ensure that all explicit npm dependencies required
+		by active plugins (declared via <code>npmDependencies</code> in their <code>manifest.json</code>) as well as
+		user-declared dependencies (for custom fragments, servlets, and workflows) are automatically reconciled in
+		the runtime's <code>package.json</code> and installed via <code>npm install</code>.
+		<br><br>
+		All operations require the <code>administrator</code> security role.
+
+		<h2>Features</h2>
+
+		<ul>
+			<li><b>Consolidated Inventory:</b> Real-time overview of all installed and declared npm packages, classified by origin (Runtime base, Plugin dependency, User declared).</li>
+			<li><b>Consumer Tracking:</b> View which plugins require each specific npm package.</li>
+			<li><b>User Package Declaration:</b> Allows administrators and developers to add npm packages directly from the web browser for use in custom fragments and workflows.</li>
+			<li><b>Automatic Reconciliation:</b> Rebuilds <code>package.json</code> and runs <code>npm install --no-audit --no-fund</code> safely in the background.</li>
+		</ul>
+
+		<h2>Declaring NPM Dependencies in a Plugin Manifest</h2>
+
+		A plugin that needs third-party npm packages declares them in the top-level
+		<code>npmDependencies</code> property of its <code>manifest.json</code>. This is the only declaration
+		required: the plugin does not ship a <code>package.json</code> or a <code>node_modules</code> folder of its own.
+
+		<h3>Syntax</h3>
+
+		<code>npmDependencies</code> is a JSON object. Each key is an npm package name and each value is the
+		version range, using the standard npm (semver) syntax:
+
+<pre>
+{
+  "id": "apaf.my.feature",
+  "version": "1.0.0",
+  "requires": [ ... ],
+  "extends": [ ... ],
+  "provides": [],
+  "npmDependencies": {
+    "moment": "^2.29.4",
+    "uuid": "^9.0.1"
+  }
+}
+</pre>
+
+		<ul>
+			<li>The property sits at the root of the manifest, next to <code>requires</code>, <code>extends</code>
+			    and <code>provides</code> (not inside <code>extends</code>).</li>
+			<li>A plugin without npm dependencies declares an empty object: <code>"npmDependencies": {}</code>.</li>
+			<li>Values are passed as-is to <code>package.json</code>: exact (<code>"1.2.3"</code>), caret
+			    (<code>"^1.2.3"</code>), tilde (<code>"~1.2.3"</code>), or <code>"latest"</code>.</li>
+			<li>Only the package name and version range are supported; there is no per-package option.</li>
+		</ul>
+
+		<h3>What happens to the declaration</h3>
+
+		<ol>
+			<li><b>Collection</b> &mdash; <b>apaf.updater</b> reads <code>npmDependencies</code> from the manifests of the
+			    loaded plugins, and also scans every plugin folder found in the declared sites (all versions present on disk,
+			    including plugins that are installed but not active).</li>
+			<li><b>Merging</b> &mdash; the declarations of all plugins are merged with the user-declared packages
+			    (see <i>User Package Declaration</i> below) and with the packages already present in the runtime's
+			    <code>package.json</code>. The runtime base packages <code>dotenv</code> and <code>yargs</code> are always kept.</li>
+			<li><b>Reconciliation</b> &mdash; the runtime's <code>package.json</code> <code>dependencies</code> are rewritten
+			    (sorted alphabetically) and <code>npm install --no-audit --no-fund</code> is executed in the runtime folder, only if
+			    the dependency set actually changed.</li>
+		</ol>
+
+		Reconciliation is triggered automatically at the end of a successful plugin installation or update performed through
+		<b>apaf.updater</b>, and on demand from this plugin (<i>Add NPM Package</i>, <i>Remove</i> and
+		<i>Reconcile &amp; Install</i> actions, or the REST handlers below). Copying a plugin folder manually into a site does not
+		install its dependencies by itself: run a reconciliation afterwards, then restart the server so that the plugin can load
+		the newly installed modules.
+
+		<h3>Resolution rules</h3>
+
+		<ul>
+			<li><b>Several plugins, same package:</b> the package is installed once. The version range used is the one
+			    declared by the first plugin encountered; the other plugins are listed as consumers. Declare compatible ranges
+			    (for example the same <code>^</code> range) in all plugins sharing a package, to avoid unpredictable results.</li>
+			<li><b>Plugin vs. user declaration:</b> a version declared by an administrator through this plugin takes precedence
+			    over the version declared in a manifest.</li>
+			<li><b>Origin shown in the inventory:</b> <code>runtime_base</code> (<code>dotenv</code>, <code>yargs</code>),
+			    <code>user</code> (declared through this plugin), <code>plugin</code> (declared in a manifest) or
+			    <code>extra</code> (present in <code>package.json</code> but declared by nobody).</li>
+			<li><b>No automatic removal:</b> a package is never removed from <code>package.json</code> because the plugin that
+			    declared it was removed or upgraded; it stays as an <code>extra</code> package. Only user-declared
+			    packages can be removed (<i>Remove</i>).</li>
+		</ul>
+
+		<h3>Using the package in your code</h3>
+
+		Once installed, the package is a regular module of the runtime and is loaded with <code>require()</code> from the plugin's
+		<code>plugin.js</code>:
+
+		<pre>
+const moment = require('moment');
+		</pre>
+
+		<h2>User Package Declaration</h2>
+
+		Packages needed by custom code that does not belong to a plugin (fragments, servlets, workflows) cannot use a manifest.
+		They are declared by an administrator from the <i>NPM Dependencies</i> administration page or with
+		<code>POST /apaf-npm/install</code>. They are stored in <code>userDependencies.json</code> in the
+		<code>apafConfig</code> folder (or in the folder given by the <code>APAF_CONFIG_DIR</code> environment variable)
+		and reconciled together with the plugin declarations. When no version is provided, <code>latest</code> is used.
+
+		<h2>REST Handlers</h2>
+
+		<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+			<tr style="background-color: #f2f2f2;">
+				<th>Method</th>
+				<th>Route</th>
+				<th>Security Role</th>
+				<th>Description</th>
+			</tr>
+			<tr>
+				<td><code>GET</code></td>
+				<td><code>/apaf-npm/packages</code></td>
+				<td><code>administrator</code></td>
+				<td>Returns the full inventory of npm dependencies, target versions, and consumer plugins.</td>
+			</tr>
+			<tr>
+				<td><code>POST</code></td>
+				<td><code>/apaf-npm/install</code></td>
+				<td><code>administrator</code></td>
+				<td>Adds a user-declared npm package and triggers reconciliation + npm install. Payload: <code>{"name": "lodash", "version": "^4.17.21"}</code></td>
+			</tr>
+			<tr>
+				<td><code>POST</code></td>
+				<td><code>/apaf-npm/uninstall</code></td>
+				<td><code>administrator</code></td>
+				<td>Removes a user-declared npm package and reconciles dependencies. Payload: <code>{"name": "lodash"}</code></td>
+			</tr>
+			<tr>
+				<td><code>POST</code></td>
+				<td><code>/apaf-npm/reconcile</code></td>
+				<td><code>administrator</code></td>
+				<td>Forces a full reconciliation of <code>package.json</code> against active plugins and runs <code>npm install</code>.</td>
+			</tr>
+		</table>
+
+	</body>
+</html>
